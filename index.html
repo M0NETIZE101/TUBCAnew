@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>TU BCA Student Portal — MINDS OF INTELLECTS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed": "#001b3e",
+            "primary-container": "#0052a5",
+            "on-secondary-fixed-variant": "#753400",
+            "on-background": "#191c1d",
+            "outline": "#727783",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#40484e",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#4d545b",
+            "on-secondary-container": "#592600",
+            "tertiary": "#363d43",
+            "surface-container-highest": "#e1e3e4",
+            "on-tertiary-fixed": "#151c22",
+            "secondary-fixed-dim": "#ffb68b",
+            "primary-fixed-dim": "#aac7ff",
+            "surface-container-high": "#e7e8e9",
+            "inverse-surface": "#2e3132",
+            "tertiary-fixed": "#dce3eb",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#424752",
+            "surface-tint": "#1b5db1",
+            "surface-dim": "#d9dadb",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e1e3e4",
+            "inverse-primary": "#aac7ff",
+            "error": "#ba1a1a",
+            "primary": "#003b7b",
+            "background": "#f8f9fa",
+            "surface": "#f8f9fa",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed": "#ffdbc8",
+            "on-tertiary-container": "#c1c8d0",
+            "on-secondary-fixed": "#321200",
+            "tertiary-fixed-dim": "#c0c7cf",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-fixed-variant": "#00458d",
+            "on-surface": "#191c1d",
+            "surface-container": "#edeeef",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#994700",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-bright": "#f8f9fa",
+            "secondary-container": "#fb7800",
+            "on-primary-container": "#acc9ff",
+            "primary-fixed": "#d6e3ff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            lg: "40px",
+            base: "8px",
+            gutter: "24px",
+            xs: "4px",
+            xl: "64px",
+            "container-max": "1200px",
+            md: "24px",
+            sm: "12px"
+          },
+          fontFamily: {
+            "headline-md": ["Hanken Grotesk"],
+            "display-lg": ["Hanken Grotesk"],
+            "label-md": ["Hanken Grotesk"],
+            "headline-lg-mobile": ["Hanken Grotesk"],
+            "headline-lg": ["Hanken Grotesk"],
+            "caption": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+            "caption": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined[data-weight="fill"] {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .brand-moi {
+      background: linear-gradient(135deg, #003b7b 0%, #0052a5 40%, #fb7800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+<!-- ─── TopNavBar ─── -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm font-body-md text-body-md w-full sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+
+    <!-- Logo + Brand -->
+    <div class="flex items-center gap-sm">
+      <img alt="TU BCA Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwMbD0XqmK0j87u04CbLP5dVcL_mVLdYtAHqAhocCPGrdZ_Msn542E7FwswDvi3FaaN2CMd3P3V2xDcwmgsi5s-rsZlnXH4FO2pBzvW12Xn7XNNRnD89mWOuNO7Cz8VRIaBXwzf4opPPb1uhsC4DvYb5bRtKRXYDp3fM51A55dx2aa2SSGIlrqw1TYh-ywmK2RwheToCJG4O7Dostz1lQg672b5420vdObr1-zIOqguevap84xaoSTd2IVm_Q1AWNgP2k" />
+      <div>
+        <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">TU BCA</span>
+        <span class="hidden sm:inline font-caption text-caption text-on-surface-variant ml-1">Portal</span>
+      </div>
+    </div>
+
+    <!-- Nav Links -->
+    <div class="hidden md:flex items-center gap-md">
+      <a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary pb-1 transition-all duration-200 active:scale-95" href="index.html">Home</a>
+      <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors transition-all duration-200 active:scale-95" href="index.html">BCA Semesters</a>
+      <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors transition-all duration-200 active:scale-95" href="curriculum.html">Syllabus</a>
+      <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors transition-all duration-200 active:scale-95" href="videos.html">Videos</a>
+      <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors transition-all duration-200 active:scale-95" href="notices.html">Notices</a>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-md">
+      <button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2 rounded-full hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+        Sign In
+      </button>
+      <button id="theme-toggle" class="p-2 rounded-full hover:bg-surface-variant transition-colors" aria-label="Toggle theme">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Main ─── -->
+<main class="flex-grow">
+
+  <!-- Hero Section -->
+  <section class="w-full bg-surface-container-lowest py-20 border-b border-surface-variant">
+    <div class="max-w-container-max mx-auto px-gutter text-center flex flex-col items-center">
+      <!-- M.O.I Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-fixed/30 dark:bg-primary-fixed/10 text-primary dark:text-primary-fixed text-sm font-semibold mb-4 border border-primary/10">
+        <span class="material-symbols-outlined text-sm">auto_stories</span>
+        <span>MINDS OF INTELLECTS</span>
+        <span class="text-xs opacity-60">|</span>
+        <span class="text-xs opacity-60">M.O.I</span>
+      </div>
+
+      <h1 class="font-display-lg text-display-lg text-on-background mb-6">
+        <span class="brand-moi">TU BCA</span> Student Portal
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl">Access complete study notes, past papers, syllabus details, and active discussions specifically tailored for Tribhuvan University BCA students — powered by <span class="font-semibold text-primary">MINDS OF INTELLECTS</span>.</p>
+      <div class="w-full max-w-3xl relative mb-8 shadow-[0px_8px_30px_rgba(0,0,0,0.08)] rounded-full">
+        <span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+        <input class="w-full pl-14 pr-32 py-4 bg-surface-container-lowest border border-outline-variant rounded-full text-body-lg focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim transition-all outline-none" placeholder="Search for subjects, notes, or old questions..." type="text" />
+        <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-secondary-container text-on-primary font-label-md text-label-md px-8 py-3 rounded-full hover:bg-secondary transition-colors">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row gap-gutter">
+
+    <!-- ─── Main Content ─── -->
+    <div class="w-full md:w-3/4 flex flex-col gap-xl">
+
+      <!-- Semester Grid -->
+      <section>
+        <div class="flex justify-between items-end mb-8 border-b border-surface-variant pb-4">
+          <h2 class="font-headline-lg text-headline-lg text-on-background">Browse by Semester</h2>
+          <a class="text-primary-container font-label-md text-label-md flex items-center gap-1 hover:underline" href="index.html">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+
+          <!-- Sem 1 -->
+          <a href="index.html?sem=1" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">menu_book</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">1st Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">C Programming, Digital Logic, English, Mathematics, Computer Fundamentals</p>
+            </div>
+          </a>
+
+          <!-- Sem 2 -->
+          <a href="index.html?sem=2" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">terminal</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">2nd Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">C++, Data Structures, Mathematics II, Financial Accounting</p>
+            </div>
+          </a>
+
+          <!-- Sem 3 -->
+          <a href="index.html?sem=3" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">database</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">3rd Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">Java, DBMS, Web Tech, System Analysis, Statistics</p>
+            </div>
+          </a>
+
+          <!-- Sem 4 -->
+          <a href="index.html?sem=4" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">settings_ethernet</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">4th Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">Operating Systems, Numerical Methods, Software Engineering</p>
+            </div>
+          </a>
+
+          <!-- Sem 5 -->
+          <a href="index.html?sem=5" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">smart_toy</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">5th Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">MIS, Computer Graphics, Dot Net, Network Programming</p>
+            </div>
+          </a>
+
+          <!-- Sem 6 -->
+          <a href="index.html?sem=6" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">mobile_friendly</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">6th Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">Mobile Programming, Distributed Systems, Economics</p>
+            </div>
+          </a>
+
+          <!-- Sem 7 -->
+          <a href="index.html?sem=7" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">security</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">7th Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">Cyber Law, E-Commerce, Project Work</p>
+            </div>
+          </a>
+
+          <!-- Sem 8 -->
+          <a href="index.html?sem=8" class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transition-all cursor-pointer flex flex-col gap-4 group no-underline">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" data-weight="fill">work</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-on-background mb-1 text-lg">8th Semester</h3>
+              <p class="font-caption text-caption text-on-surface-variant line-clamp-2">Internship, Electives, Final Presentation</p>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Recent Updates -->
+      <section>
+        <div class="flex justify-between items-end mb-8 border-b border-surface-variant pb-4">
+          <h2 class="font-headline-lg text-headline-lg text-on-background">Recent Updates</h2>
+          <a class="text-primary-container font-label-md text-label-md flex items-center gap-1 hover:underline" href="notices.html">View Feed <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+        <div class="flex flex-col gap-sm">
+
+          <!-- Update Item 1 -->
+          <div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex gap-4 items-start">
+            <div class="w-10 h-10 bg-[#EBF2FA] rounded flex-shrink-0 flex items-center justify-center text-primary-container mt-1">
+              <span class="material-symbols-outlined" data-weight="fill">description</span>
+            </div>
+            <div class="flex-grow">
+              <div class="flex gap-2 mb-2">
+                <span class="bg-[#EBF2FA] text-primary-container font-caption text-caption px-2 py-1 rounded">1st Semester</span>
+                <span class="bg-secondary-fixed text-secondary font-caption text-caption px-2 py-1 rounded">Solutions</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-background text-lg mb-2">TU 2023 C Programming Solution</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">Complete solved paper for the 2023 batch C Programming final examination with explanations.</p>
+              <button class="text-secondary-container font-label-md text-label-md flex items-center gap-1 hover:underline">
+                Download PDF <span class="material-symbols-outlined text-sm">download</span>
+              </button>
+            </div>
+            <span class="font-caption text-caption text-outline">2h ago</span>
+          </div>
+
+          <!-- Update Item 2 -->
+          <div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex gap-4 items-start">
+            <div class="w-10 h-10 bg-[#EBF2FA] rounded flex-shrink-0 flex items-center justify-center text-primary-container mt-1">
+              <span class="material-symbols-outlined" data-weight="fill">edit_document</span>
+            </div>
+            <div class="flex-grow">
+              <div class="flex gap-2 mb-2">
+                <span class="bg-[#EBF2FA] text-primary-container font-caption text-caption px-2 py-1 rounded">3rd Semester</span>
+                <span class="bg-surface-container-high text-on-surface-variant font-caption text-caption px-2 py-1 rounded">Notes</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-background text-lg mb-2">DBMS Chapter 4 Handwritten Notes</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">Detailed notes on Normalization (1NF to BCNF) with clear examples and diagrams.</p>
+              <button class="text-secondary-container font-label-md text-label-md flex items-center gap-1 hover:underline">
+                View Notes <span class="material-symbols-outlined text-sm">visibility</span>
+              </button>
+            </div>
+            <span class="font-caption text-caption text-outline">5h ago</span>
+          </div>
+
+          <!-- Update Item 3 -->
+          <div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex gap-4 items-start border-l-4 border-l-secondary-container bg-opacity-50">
+            <div class="w-10 h-10 bg-[#EBF2FA] rounded flex-shrink-0 flex items-center justify-center text-primary-container mt-1">
+              <span class="material-symbols-outlined" data-weight="fill">quiz</span>
+            </div>
+            <div class="flex-grow">
+              <div class="flex gap-2 mb-2">
+                <span class="bg-[#EBF2FA] text-primary-container font-caption text-caption px-2 py-1 rounded">3rd Semester</span>
+                <span class="bg-error-container text-on-error-container font-caption text-caption px-2 py-1 rounded">Exam Prep</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-background text-lg mb-2">Model Questions for Web Tech</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">Curated list of highly probable questions for the upcoming Web Technology finals based on past 5 years trends.</p>
+              <button class="text-secondary-container font-label-md text-label-md flex items-center gap-1 hover:underline">
+                Start Practice <span class="material-symbols-outlined text-sm">play_circle</span>
+              </button>
+            </div>
+            <span class="font-caption text-caption text-outline">1d ago</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ─── Right Sidebar ─── -->
+    <aside class="w-full md:w-1/4">
+      <div class="bg-surface-container-low dark:bg-surface-container shadow-md font-label-md text-label-md flex flex-col p-md gap-sm rounded-xl sticky top-24">
+        <div class="flex items-center gap-3 mb-4 pb-4 border-b border-outline-variant">
+          <img alt="TU BCA Logo" class="w-12 h-12 object-contain bg-surface-container-lowest rounded-full p-1 border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOPuDy01suFjbmzb3B7LUFvlD9xyBD5Nbn0zh3F1YFpgx_FrxY_H_jYztiNjIvZ2GFBMipPy0ahf2Y4aaIDg26-cpW5uJO88f6bs7BcPX83sTQ11LzxSsVAIv5C9qyO502ANtrM8BlDFfvTvxonLw27tvl6vsbg05xD0sSV-p-vjymx-VZSmPR5rtFXp3Iu6fl0FZB4J7LAUP-DdrfzFm1BMvFiyed_CbDULM8fXcrw7exVHSAv7yRzGka0zkpqHypSR0" />
+          <div>
+            <h3 class="font-headline-md text-headline-md font-bold text-primary text-lg">BCA Portal</h3>
+            <p class="font-caption text-caption text-on-surface-variant">Tribhuvan University</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a class="text-on-surface-variant hover:bg-surface-variant rounded-lg hover:bg-surface-variant dark:hover:bg-surface-container-high transition-colors cursor-pointer active:scale-98 flex items-center gap-3 p-3" href="curriculum.html">
+            <span class="material-symbols-outlined">download</span>
+            <span>Syllabus Downloads</span>
+          </a>
+          <a class="text-on-surface-variant hover:bg-surface-variant rounded-lg hover:bg-surface-variant dark:hover:bg-surface-container-high transition-colors cursor-pointer active:scale-98 flex items-center gap-3 p-3" href="#">
+            <span class="material-symbols-outlined">help_outline</span>
+            <span>Class Inquiries</span>
+          </a>
+          <a class="text-on-surface-variant hover:bg-surface-variant rounded-lg hover:bg-surface-variant dark:hover:bg-surface-container-high transition-colors cursor-pointer active:scale-98 flex items-center gap-3 p-3" href="#">
+            <span class="material-symbols-outlined">location_on</span>
+            <span>Exam Centers</span>
+          </a>
+          <a class="text-on-surface-variant hover:bg-surface-variant rounded-lg hover:bg-surface-variant dark:hover:bg-surface-container-high transition-colors cursor-pointer active:scale-98 flex items-center gap-3 p-3" href="#">
+            <span class="material-symbols-outlined">assessment</span>
+            <span>Result Tracker</span>
+          </a>
+          <a class="text-on-surface-variant hover:bg-surface-variant rounded-lg hover:bg-surface-variant dark:hover:bg-surface-container-high transition-colors cursor-pointer active:scale-98 flex items-center gap-3 p-3" href="#">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span>Academic Calendar</span>
+          </a>
+        </nav>
+
+        <button class="mt-6 w-full py-3 bg-transparent border border-primary-container text-primary-container font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary transition-colors">
+          Contact Support
+        </button>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- ─── Footer ─── -->
+<footer class="bg-on-background dark:bg-surface-container-lowest font-caption text-caption w-full py-xl border-t border-outline-variant flat no shadows mt-auto">
+  <div class="flex flex-col items-center justify-center gap-md px-gutter w-full max-w-container-max mx-auto">
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-8">
+      <a class="text-on-tertiary-container hover:text-primary-fixed hover:underline transition-all transition-opacity hover:opacity-80" href="#">Privacy Policy</a>
+      <a class="text-on-tertiary-container hover:text-primary-fixed hover:underline transition-all transition-opacity hover:opacity-80" href="#">Terms of Service</a>
+      <a class="text-on-tertiary-container hover:text-primary-fixed hover:underline transition-all transition-opacity hover:opacity-80" href="#">FAQ</a>
+      <a class="text-on-tertiary-container hover:text-primary-fixed hover:underline transition-all transition-opacity hover:opacity-80" href="#">About TU</a>
+      <a class="text-on-tertiary-container hover:text-primary-fixed hover:underline transition-all transition-opacity hover:opacity-80" href="#">Sitemap</a>
+    </div>
+    <div class="text-on-tertiary-container opacity-60 text-center">
+      <span class="font-semibold text-primary-fixed">MINDS OF INTELLECTS</span>
+      <span class="mx-2">·</span>
+      TU BCA Student Portal
+      <span class="mx-2">·</span>
+      © 2024 All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Dark Mode Toggle Script ─── -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.classList.remove('light');
+      html.classList.add('dark');
+      toggleBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span>';
+    }
+
+    toggleBtn.addEventListener('click', function() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        localStorage.setItem('theme', 'light');
+        toggleBtn.innerHTML = '<span class="material-symbols-outlined">dark_mode</span>';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        toggleBtn.innerHTML = '<span class="material-symbols-outlined">light_mode</span>';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
