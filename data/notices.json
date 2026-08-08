@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Mid-Term Exam Schedule Announced",
+    "type": "exam",
+    "author": "Examination Controller",
+    "content": "Mid-term exams will begin from July 15, 2026. Admit cards will be available from July 1.",
+    "date": "2026-06-18T14:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "New Study Materials Uploaded",
+    "type": "general",
+    "author": "BCA Admin",
+    "content": "New notes for BCA-151 (Discrete Structure) and BCA-152 (Microprocessor) have been uploaded.",
+    "date": "2026-06-16T16:45:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Guest Lecture on AI & ML",
+    "type": "event",
+    "author": "Student Council",
+    "content": "Guest lecture by Dr. Sharma on June 25, 2026 at 11:00 AM in the Seminar Hall.",
+    "date": "2026-06-14T09:15:00.000Z"
+  }
+]

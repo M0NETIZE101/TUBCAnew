@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>BCA Semesters — MINDS OF INTELLECTS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    .semester-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .semester-card .icon-wrap {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-fixed);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-container);
+      transition: transform var(--transition-fast);
+    }
+    .semester-card:hover .icon-wrap {
+      transform: scale(1.1);
+    }
+    .featured-resource {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary-container);
+      padding: var(--space-sm);
+      border-radius: var(--radius-md);
+      flex: 1;
+    }
+    @media (max-width: 768px) {
+      .semester-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Top Nav ─── -->
+  <nav class="top-nav">
+    <div class="flex items-center gap-md">
+      <span class="brand">EDU</span>
+      <span class="caption text-muted hidden sm:inline">· TU BCA Portal</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="semesters.html" class="active">BCA Semesters</a>
+      <a href="videos.html">Videos</a>
+      <a href="curriculum.html">Syllabus</a>
+      <a href="notices.html">Notices</a>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button id="theme-toggle" class="p-2 rounded-full hover:bg-surface-variant transition-colors">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+      <button class="btn-secondary py-2 px-4 text-sm">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- ─── Main Layout ─── -->
+  <div class="flex flex-1 container" style="max-width:var(--container-max); margin:0 auto;">
+
+    <!-- Side Nav -->
+    <aside class="side-nav">
+      <div class="flex items-center gap-sm mb-lg">
+        <div class="w-10 h-10 bg-primary-container text-on-primary rounded-full flex items-center justify-center font-bold">TU</div>
+        <div>
+          <h3 class="heading-sm text-primary">BCA Portal</h3>
+          <p class="caption text-muted">Tribhuvan University</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-item active" href="curriculum.html">
+          <span class="material-symbols-outlined">download</span> Syllabus Downloads
+        </a>
+        <a class="nav-item" href="#">
+          <span class="material-symbols-outlined">help_outline</span> Class Inquiries
+        </a>
+        <a class="nav-item" href="#">
+          <span class="material-symbols-outlined">location_on</span> Exam Centers
+        </a>
+        <a class="nav-item" href="#">
+          <span class="material-symbols-outlined">assessment</span> Result Tracker
+        </a>
+        <a class="nav-item" href="#">
+          <span class="material-symbols-outlined">calendar_month</span> Academic Calendar
+        </a>
+      </nav>
+      <div class="mt-auto pt-md">
+        <button class="btn-outline w-full">Contact Support</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full px-gutter py-xl">
+      <section class="mb-xl">
+        <span class="badge badge-primary mb-sm">MINDS OF INTELLECTS</span>
+        <h1 class="heading-display">Explore BCA Semesters</h1>
+        <p class="body-lg text-muted max-w-2xl">Your central directory for all academic levels. Find comprehensive notes, past exam papers, structured syllabi, and essential resources curated specifically for Tribhuvan University BCA students.</p>
+      </section>
+
+      <!-- Semester Grid -->
+      <div class="semester-grid" id="semester-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="container text-center">
+      <span class="heading-sm text-primary-fixed">EDU</span>
+      <div class="footer-links mt-md">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">FAQ</a>
+        <a href="#">About TU</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <p class="caption text-muted mt-sm">
+        <span class="text-primary-fixed font-semibold">MINDS OF INTELLECTS</span>
+        <span class="mx-2">·</span>
+        TU BCA Student Portal
+        <span class="mx-2">·</span>
+        © 2024 All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/semesters.js" type="module"></script>
+</body>
+</html>

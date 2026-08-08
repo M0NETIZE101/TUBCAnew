@@ -1,0 +1,77 @@
+{
+  "semester1": {
+    "description": "Foundations of Computer Applications",
+    "subjects": [
+      { "code": "BCA-101", "title": "Computer Fundamentals and Applications" },
+      { "code": "BCA-102", "title": "Programming in C" },
+      { "code": "BCA-103", "title": "Digital Logic" },
+      { "code": "BCA-104", "title": "Mathematics-I" },
+      { "code": "BCA-105", "title": "Professional Communication and Ethics" },
+      { "code": "BCA-106", "title": "Hardware Workshop" }
+    ],
+    "featured": ["C Programming Complete Notes", "2022 Solved Question Papers"]
+  },
+  "semester2": {
+    "description": "Data Structures & Microprocessors",
+    "subjects": [
+      { "code": "BCA-151", "title": "Discrete Structure" },
+      { "code": "BCA-152", "title": "Microprocessor and Computer Architecture" },
+      { "code": "BCA-153", "title": "OOP in Java" },
+      { "code": "BCA-154", "title": "Mathematics-II" },
+      { "code": "BCA-155", "title": "UX/UI Design" },
+      { "code": "BCA-156", "title": "Principles of Management" }
+    ],
+    "featured": ["Microprocessor Architecture", "DSA Practical Guide"]
+  },
+  "semester3": {
+    "description": "Advanced Programming & Databases",
+    "subjects": [
+      { "code": "BCA-201", "title": "Data Structure and Algorithms" },
+      { "code": "BCA-202", "title": "Database Management System" },
+      { "code": "BCA-203", "title": "Web Technology-I" },
+      { "code": "BCA-204", "title": "System Analysis and Design" },
+      { "code": "BCA-205", "title": "Probability and Statistics" },
+      { "code": "BCA-206", "title": "Applied Economics" }
+    ],
+    "featured": ["Java OOP Concepts", "DBMS Normalization Notes"]
+  },
+  "semester4": {
+    "description": "Systems & Software Engineering",
+    "subjects": [
+      { "code": "BCA-251", "title": "Operating Systems" },
+      { "code": "BCA-252", "title": "Software Engineering" },
+      { "code": "BCA-253", "title": "Numerical Methods" },
+      { "code": "BCA-254", "title": "Python Programming" },
+      { "code": "BCA-255", "title": "Web Technology-II" },
+      { "code": "BCA-256", "title": "Project-I" }
+    ],
+    "featured": ["OS Process Management", "Software Engineering Notes"]
+  },
+  "semester5": {
+    "description": "Networks & Advanced Topics",
+    "subjects": [
+      { "code": "BCA-301", "title": "Computer Network" },
+      { "code": "BCA-302", "title": "Artificial Intelligence" },
+      { "code": "BCA-303", "title": "Advance Java Programming" },
+      { "code": "BCA-304", "title": "MIS and e-Business" },
+      { "code": "BCA-305", "title": "Society and Technology" },
+      { "code": "BCA-306", "title": "Project-II" }
+    ],
+    "featured": ["Computer Networks Notes", "AI Question Bank"]
+  },
+  "semester6": {
+    "description": "Mobile & Distributed Systems",
+    "subjects": [],
+    "featured": ["Mobile App Development", "Distributed Systems Notes"]
+  },
+  "semester7": {
+    "description": "Cyber Law & E-Commerce",
+    "subjects": [],
+    "featured": ["Cyber Law Notes", "E-Commerce Guide"]
+  },
+  "semester8": {
+    "description": "Internship & Final Presentation",
+    "subjects": [],
+    "featured": ["Internship Guide", "Project Report Template"]
+  }
+}
