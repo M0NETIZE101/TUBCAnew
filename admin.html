@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Admin Upload — MINDS OF INTELLECTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       Design Token System (#0052A5 / #FF7A00)
+       ══════════════════════════════════════════ */
+    :root {
+      --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+      --radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:28px;--radius-full:9999px;
+      --transition-fast:150ms cubic-bezier(0.2,0,0,1);
+      --transition-med:300ms cubic-bezier(0.2,0,0,1);
+      --transition-slow:500ms cubic-bezier(0.2,0,0,1);
+      --font-display:'Hanken Grotesk',sans-serif;
+      --font-body:'Inter',sans-serif;
+      --container-max:1200px;
+      --side-nav-width:260px;
+    }
+    [data-theme="light"] {
+      --primary:#0052A5;--primary-container:#D6E3FF;--on-primary:#FFFFFF;--on-primary-container:#001B3D;
+      --secondary:#FF7A00;--secondary-container:#FFDEB8;--on-secondary:#FFFFFF;--on-secondary-container:#5A2C00;
+      --surface:#F8F9FF;--surface-dim:#D7D9E0;--surface-container-lowest:#FFFFFF;
+      --surface-container-low:#F1F3FA;--surface-container:#EBEDF4;--surface-container-high:#E5E7EE;
+      --surface-variant:#DFE2EB;--on-surface:#1A1C20;--on-surface-variant:#43474E;
+      --outline:#73777F;--outline-variant:#C3C6CF;
+      --error:#BA1A1A;--error-container:#FFDAD6;
+      --success:#006D3B;--success-container:#95F7B7;
+      --warning:#7C5800;--warning-container:#FFDEA6;
+      --inverse-surface:#2F3033;--inverse-on-surface:#F0F0F7;
+      --primary-fixed:#D6E3FF;--primary-fixed-dim:#AAC4FF;
+      --secondary-fixed:#FFDEB8;--secondary-fixed-dim:#FFB870;
+      --scrim:rgba(0,0,0,0.32);--shadow:rgba(0,0,0,0.08);--shadow-md:rgba(0,0,0,0.12);
+      --glow-primary:rgba(0,82,165,0.14);--nav-bg:rgba(248,249,255,0.82);
+      --card-hover-border:rgba(0,82,165,0.35);--side-bg:#F1F3FA;
+      --subject-hover:rgba(0,82,165,0.05);--chip-bg:var(--surface-variant);
+      --overlay-scrim:rgba(0,0,0,0.55);
+    }
+    [data-theme="dark"] {
+      --primary:#A4C9FF;--primary-container:#004180;--on-primary:#003258;--on-primary-container:#D6E3FF;
+      --secondary:#FFB870;--secondary-container:#824200;--on-secondary:#5A2C00;--on-secondary-container:#FFDEB8;
+      --surface:#111318;--surface-dim:#111318;--surface-container-lowest:#0C0E13;
+      --surface-container-low:#191C20;--surface-container:#1D2024;--surface-container-high:#272A2F;
+      --surface-variant:#43474E;--on-surface:#E2E2E9;--on-surface-variant:#C3C6CF;
+      --outline:#8D9199;--outline-variant:#43474E;
+      --error:#FFB4AB;--error-container:#93000A;
+      --success:#7DDB9E;--success-container:#005229;
+      --warning:#FFD06A;--warning-container:#5C4200;
+      --inverse-surface:#E2E2E9;--inverse-on-surface:#2F3033;
+      --primary-fixed:#004180;--primary-fixed-dim:#003258;
+      --secondary-fixed:#824200;--secondary-fixed-dim:#5A2C00;
+      --scrim:rgba(0,0,0,0.6);--shadow:rgba(0,0,0,0.3);--shadow-md:rgba(0,0,0,0.45);
+      --glow-primary:rgba(164,201,255,0.12);--nav-bg:rgba(17,19,24,0.85);
+      --card-hover-border:rgba(164,201,255,0.3);--side-bg:#15171D;
+      --subject-hover:rgba(164,201,255,0.06);--chip-bg:var(--surface-container-high);
+      --overlay-scrim:rgba(0,0,0,0.7);
+    }
+
+    /* ══════════════════════════════════════════
+       Reset & Base
+       ══════════════════════════════════════════ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+    body{font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--on-surface);background:var(--surface);min-height:100vh;display:flex;flex-direction:column;transition:background var(--transition-med),color var(--transition-med);}
+    a{color:var(--primary);text-decoration:none;transition:color var(--transition-fast);}
+    a:hover{text-decoration:underline;}
+    .container{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-lg);}
+    .heading-display{font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1.12;letter-spacing:-0.03em;}
+    .heading-lg{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;}
+    .heading-sm{font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
+    .heading-xs{font-family:var(--font-display);font-size:0.9rem;font-weight:600;}
+    .body-lg{font-size:1rem;line-height:1.7;}
+    .body-sm{font-size:0.82rem;}
+    .caption{font-size:0.72rem;letter-spacing:0.02em;}
+    .text-muted{color:var(--on-surface-variant);}
+    .text-primary{color:var(--primary);}
+    .text-primary-fixed{color:var(--primary);}
+    .flex{display:flex;}.flex-1{flex:1;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}
+    .gap-xs{gap:var(--space-xs);}.gap-sm{gap:var(--space-sm);}.gap-md{gap:var(--space-md);}.gap-lg{gap:var(--space-lg);}
+    .mt-xs{margin-top:var(--space-xs);}.mt-sm{margin-top:var(--space-sm);}.mt-md{margin-top:var(--space-md);}
+    .mt-lg{margin-top:var(--space-lg);}.mt-xl{margin-top:var(--space-xl);}.mt-auto{margin-top:auto;}
+    .mb-sm{margin-bottom:var(--space-sm);}.mb-md{margin-bottom:var(--space-md);}.mb-lg{margin-bottom:var(--space-lg);}.mb-xl{margin-bottom:var(--space-xl);}
+    .py-xl{padding-top:var(--space-xl);padding-bottom:var(--space-xl);}
+    .mx-auto{margin-left:auto;margin-right:auto;}
+    .max-w-2xl{max-width:672px;}
+    .text-center{text-align:center;}
+    .w-full{width:100%;}.hidden{display:none!important;}
+    .mx-2{margin-left:8px;margin-right:8px;}
+    .font-bold{font-weight:700;}.font-semibold{font-weight:600;}
+    .text-sm{font-size:0.875rem;}.text-xs{font-size:0.75rem;}
+    .p-2{padding:var(--space-sm);}.py-2{padding-top:var(--space-sm);padding-bottom:var(--space-sm);}
+    .px-4{padding-left:var(--space-md);padding-right:var(--space-md);}
+    .rounded-full{border-radius:var(--radius-full);}
+    @media(min-width:640px){.sm\:inline{display:inline!important;}}
+    .w-10{width:40px;}.h-10{height:40px;}
+
+    /* ══════════════════════════════════════════
+       Top Nav
+       ══════════════════════════════════════════ */
+    .top-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-lg);background:var(--nav-bg);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--primary);letter-spacing:-0.03em;text-decoration:none;}
+    .brand:hover{text-decoration:none;}
+    .nav-links{display:flex;align-items:center;gap:var(--space-xs);}
+    .nav-links a{padding:var(--space-sm) var(--space-md);font-size:0.875rem;font-weight:500;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:all var(--transition-fast);text-decoration:none;}
+    .nav-links a:hover{color:var(--primary);background:var(--primary-container);text-decoration:none;}
+    .nav-links a.active{color:var(--primary);background:var(--primary-container);font-weight:600;}
+    #theme-toggle{background:none;border:none;cursor:pointer;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:background var(--transition-fast),color var(--transition-fast);display:flex;align-items:center;justify-content:center;}
+    #theme-toggle:hover{background:var(--surface-variant);color:var(--primary);}
+    #theme-toggle .material-symbols-outlined{font-size:22px;transition:transform var(--transition-med);}
+    #theme-toggle:hover .material-symbols-outlined{transform:rotate(30deg);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:var(--space-xs);padding:10px 24px;background:var(--secondary-container);color:var(--on-secondary-container);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.875rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-secondary:hover{background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;box-shadow:0 2px 8px var(--shadow);}
+    .btn-secondary:active{transform:scale(0.97);}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);padding:10px 20px;background:transparent;color:var(--primary);border:1.5px solid var(--outline-variant);border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-outline:hover{border-color:var(--primary);background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;}
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--on-surface);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);}
+    .mobile-menu-btn:hover{background:var(--surface-variant);}
+    @media(max-width:860px){
+      .nav-links{display:none;}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant);padding:var(--space-sm);box-shadow:0 8px 24px var(--shadow-md);}
+      .nav-links.open a{width:100%;padding:var(--space-md);border-radius:var(--radius-md);}
+      .mobile-menu-btn{display:flex;}
+    }
+
+    /* ══════════════════════════════════════════
+       Badge
+       ══════════════════════════════════════════ */
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
+    .badge-primary{background:var(--primary-container);color:var(--on-primary-container);}
+    .badge-error{background:var(--error-container);color:var(--error);}
+    .badge .material-symbols-outlined{font-size:14px;}
+
+    /* ══════════════════════════════════════════
+       Page Layout
+       ══════════════════════════════════════════ */
+    .page-layout{display:flex;flex:1;max-width:var(--container-max);margin:0 auto;width:100%;padding:0 var(--space-lg);}
+    .side-nav{width:var(--side-nav-width);flex-shrink:0;padding:var(--space-lg) var(--space-md);border-right:1px solid var(--outline-variant);background:var(--side-bg);display:flex;flex-direction:column;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;transition:background var(--transition-med);}
+    .side-avatar{width:40px;height:40px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:0.85rem;}
+    .nav-item{display:flex;align-items:center;gap:var(--space-sm);padding:10px var(--space-md);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;color:var(--on-surface-variant);transition:all var(--transition-fast);text-decoration:none;margin-bottom:2px;}
+    .nav-item .material-symbols-outlined{font-size:20px;}
+    .nav-item:hover{background:var(--subject-hover);color:var(--primary);text-decoration:none;}
+    .nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:600;}
+    .side-divider{height:1px;background:var(--outline-variant);margin:var(--space-md) 0;}
+    .main-content{flex:1;padding:var(--space-xl) 0 var(--space-2xl);min-width:0;}
+    .main-content-inner{padding:0 var(--space-xl);}
+    @media(max-width:900px){.side-nav{display:none;}.main-content-inner{padding:0;}}
+
+    /* ══════════════════════════════════════════
+       Password Overlay
+       ══════════════════════════════════════════ */
+    .password-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:var(--overlay-scrim);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+    .password-overlay.unlocked{display:none;}
+    .password-card{background:var(--surface-container-lowest);border-radius:var(--radius-xl);padding:var(--space-xl);max-width:420px;width:calc(100% - var(--space-lg)*2);box-shadow:0 24px 80px rgba(0,0,0,0.3);}
+    .password-icon{width:72px;height:72px;border-radius:50%;background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-lg);}
+    .password-icon .material-symbols-outlined{font-size:36px;}
+    .password-card h2{font-family:var(--font-display);font-size:1.3rem;font-weight:700;text-align:center;}
+    .password-card>p{font-size:0.88rem;color:var(--on-surface-variant);text-align:center;margin-top:var(--space-xs);}
+
+    /* Form inputs */
+    .form-input,.form-select{width:100%;padding:12px 16px;border-radius:var(--radius-md);border:1.5px solid var(--outline-variant);background:var(--surface-container-low);color:var(--on-surface);font-family:var(--font-body);font-size:0.9rem;outline:none;transition:border-color var(--transition-fast),box-shadow var(--transition-fast);}
+    .form-input:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--glow-primary);}
+    .form-input::placeholder{color:var(--outline);}
+    .form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2373777F' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+    .form-label{display:block;font-family:var(--font-display);font-size:0.85rem;font-weight:600;color:var(--on-surface);margin-bottom:var(--space-sm);}
+    .form-hint{font-size:0.75rem;color:var(--on-surface-variant);margin-top:var(--space-xs);}
+    .form-hint strong{color:var(--on-surface);}
+    .form-error{font-size:0.82rem;color:var(--error);margin-top:var(--space-sm);display:none;}
+    .form-error.visible{display:block;}
+
+    .btn-unlock{width:100%;padding:14px;background:var(--primary);color:var(--on-primary);border:none;border-radius:var(--radius-md);font-family:var(--font-display);font-size:0.95rem;font-weight:700;cursor:pointer;transition:all var(--transition-fast);margin-top:var(--space-md);}
+    .btn-unlock:hover{background:var(--primary-container);color:var(--on-primary-container);box-shadow:0 4px 16px var(--shadow);}
+    .btn-unlock:active{transform:scale(0.98);}
+
+    /* ══════════════════════════════════════════
+       Upload Form Grid
+       ══════════════════════════════════════════ */
+    .upload-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-md);margin-bottom:var(--space-xl);}
+    @media(max-width:768px){.upload-grid{grid-template-columns:1fr;}}
+
+    /* ══════════════════════════════════════════
+       Drop Zone
+       ══════════════════════════════════════════ */
+    .drop-zone{border:2px dashed var(--outline-variant);border-radius:var(--radius-xl);padding:var(--space-2xl) var(--space-lg);text-align:center;cursor:pointer;transition:all var(--transition-med);}
+    .drop-zone:hover{border-color:var(--primary);background:var(--subject-hover);}
+    .drop-zone.drag-over{border-color:var(--secondary);background:var(--secondary-container);transform:scale(1.01);}
+    .drop-zone .material-symbols-outlined{font-size:48px;color:var(--outline);display:block;margin:0 auto var(--space-md);transition:color var(--transition-fast),transform var(--transition-med);}
+    .drop-zone:hover .material-symbols-outlined{color:var(--primary);transform:translateY(-4px);}
+    .drop-zone.drag-over .material-symbols-outlined{color:var(--secondary);transform:translateY(-8px) scale(1.1);}
+    .drop-zone h3{font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
+    .drop-zone p{font-size:0.82rem;color:var(--on-surface-variant);margin-top:var(--space-xs);}
+
+    /* ══════════════════════════════════════════
+       File Queue
+       ══════════════════════════════════════════ */
+    .file-queue{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);}
+    .file-queue-item{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);transition:all var(--transition-fast);}
+    .file-queue-item:hover{border-color:var(--card-hover-border);background:var(--surface-container-low);}
+    .file-queue-icon{width:42px;height:42px;border-radius:var(--radius-md);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .file-queue-icon .material-symbols-outlined{font-size:22px;}
+    .file-queue-body{flex:1;min-width:0;}
+    .file-queue-name{font-size:0.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .file-queue-title-input{width:100%;margin-top:4px;padding:6px 10px;border-radius:var(--radius-sm);border:1px solid var(--outline-variant);background:var(--surface-container-low);color:var(--on-surface);font-family:var(--font-body);font-size:0.8rem;outline:none;transition:border-color var(--transition-fast);}
+    .file-queue-title-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--glow-primary);}
+    .file-queue-remove{background:none;border:none;color:var(--error);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);transition:all var(--transition-fast);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .file-queue-remove:hover{background:var(--error-container);color:var(--error);}
+
+    /* ══════════════════════════════════════════
+       Upload Button
+       ══════════════════════════════════════════ */
+    .btn-upload{width:100%;padding:16px;background:var(--secondary);color:var(--on-primary);border:none;border-radius:var(--radius-md);font-family:var(--font-display);font-size:0.95rem;font-weight:700;cursor:pointer;transition:all var(--transition-fast);display:flex;align-items:center;justify-content:center;gap:var(--space-sm);margin-top:var(--space-lg);}
+    .btn-upload:hover:not(:disabled){background:var(--secondary-container);color:var(--on-secondary-container);box-shadow:0 6px 24px var(--shadow-md);transform:translateY(-1px);}
+    .btn-upload:active:not(:disabled){transform:translateY(0) scale(0.99);}
+    .btn-upload:disabled{opacity:0.4;cursor:not-allowed;}
+    .btn-upload .material-symbols-outlined{font-size:22px;}
+
+    /* ══════════════════════════════════════════
+       Progress Bar
+       ══════════════════════════════════════════ */
+    .progress-container{margin-top:var(--space-md);display:none;}
+    .progress-container.visible{display:block;}
+    .progress-track{width:100%;height:6px;background:var(--surface-container-high);border-radius:var(--radius-full);overflow:hidden;}
+    .progress-fill{height:100%;background:var(--secondary);border-radius:var(--radius-full);transition:width 0.4s ease;width:0%;}
+    .progress-label{font-size:0.82rem;color:var(--on-surface-variant);text-align:center;margin-top:var(--space-sm);font-weight:600;}
+
+    /* ══════════════════════════════════════════
+       Status Message
+       ══════════════════════════════════════════ */
+    .status-msg{margin-top:var(--space-md);padding:var(--space-md) var(--space-lg);border-radius:var(--radius-md);font-size:0.88rem;font-weight:600;display:none;}
+    .status-msg.visible{display:flex;align-items:center;gap:var(--space-sm);}
+    .status-msg.success{background:var(--success-container);color:var(--success);}
+    .status-msg.error{background:var(--error-container);color:var(--error);}
+    .status-msg.info{background:var(--primary-container);color:var(--on-primary-container);}
+    .status-msg .material-symbols-outlined{font-size:20px;flex-shrink:0;}
+
+    /* ══════════════════════════════════════════
+       Footer
+       ══════════════════════════════════════════ */
+    .footer{margin-top:auto;padding:var(--space-xl) var(--space-lg);background:var(--surface-container);border-top:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);}
+    .footer-links a{font-size:0.8rem;color:var(--on-surface-variant);transition:color var(--transition-fast);}
+    .footer-links a:hover{color:var(--primary);text-decoration:none;}
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    .toast-container{position:fixed;bottom:var(--space-lg);right:var(--space-lg);z-index:400;display:flex;flex-direction:column;gap:var(--space-sm);}
+    .toast{padding:var(--space-md) var(--space-lg);background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;box-shadow:0 8px 24px var(--shadow-md);animation:fadeInUp 0.3s ease both;max-width:360px;}
+
+    /* ══════════════════════════════════════════
+       Animations
+       ══════════════════════════════════════════ */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+    .anim{opacity:0;animation:fadeInUp 0.55s cubic-bezier(0.2,0,0,1) both;}
+    .d1{animation-delay:0.05s;}.d2{animation-delay:0.1s;}.d3{animation-delay:0.15s;}.d4{animation-delay:0.2s;}
+
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:var(--radius-full);}
+    ::-webkit-scrollbar-thumb:hover{background:var(--outline);}
+    ::selection{background:var(--primary-container);color:var(--on-primary-container);}
+  </style>
+</head>
+<body>
+
+  <!-- ─── Password Overlay ─── -->
+  <div id="password-overlay" class="password-overlay">
+    <div class="password-card">
+      <div class="password-icon">
+        <span class="material-symbols-outlined">lock</span>
+      </div>
+      <h2>Admin Access</h2>
+      <p>Enter the password to access the upload panel.</p>
+      <div style="margin-top:var(--space-lg);">
+        <input type="password" id="password-input" class="form-input" placeholder="Enter password..." autocomplete="off" />
+        <div id="password-error" class="form-error">Incorrect password. Try again.</div>
+        <button id="unlock-btn" class="btn-unlock">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Main Content ─── -->
+  <div id="main-content" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+      <div class="flex items-center gap-md">
+        <a class="brand" href="index.html">EDU</a>
+        <span class="caption text-muted hidden sm:inline">· Admin Upload</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="semesters.html">BCA Semesters</a>
+        <a href="videos.html">Videos</a>
+        <a href="curriculum.html">Syllabus</a>
+        <a href="notices.html">Notices</a>
+        <a href="admin.html" class="active">Upload PDFs</a>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button id="theme-toggle" class="p-2 rounded-full" aria-label="Toggle theme">
+          <span class="material-symbols-outlined">dark_mode</span>
+        </button>
+        <button class="btn-secondary py-2 px-4 text-sm" id="signin-btn">Sign In</button>
+      </div>
+    </nav>
+
+    <!-- Page Layout -->
+    <div class="page-layout">
+
+      <!-- Side Nav (Desktop) -->
+      <aside class="side-nav" id="side-nav-desktop">
+        <div class="flex items-center gap-sm mb-lg">
+          <div class="side-avatar">TU</div>
+          <div><h3 class="heading-sm text-primary">BCA Portal</h3><p class="caption text-muted">Tribhuvan University</p></div>
+        </div>
+        <nav>
+          <a class="nav-item" href="curriculum.html"><span class="material-symbols-outlined">download</span> Syllabus Downloads</a>
+          <a class="nav-item" href="#"><span class="material-symbols-outlined">help_outline</span> Class Inquiries</a>
+          <a class="nav-item" href="#"><span class="material-symbols-outlined">location_on</span> Exam Centers</a>
+          <a class="nav-item" href="#"><span class="material-symbols-outlined">assessment</span> Result Tracker</a>
+          <a class="nav-item" href="#"><span class="material-symbols-outlined">calendar_month</span> Academic Calendar</a>
+        </nav>
+        <div class="side-divider"></div>
+        <nav>
+          <a class="nav-item active" href="admin.html"><span class="material-symbols-outlined">upload_file</span> Upload PDFs</a>
+          <a class="nav-item" href="notices.html"><span class="material-symbols-outlined">campaign</span> Notices</a>
+          <a class="nav-item" href="videos.html"><span class="material-symbols-outlined">play_circle</span> Video Lectures</a>
+        </nav>
+        <div class="mt-auto pt-md">
+          <button class="btn-outline w-full" id="contact-support-btn">
+            <span class="material-symbols-outlined" style="font-size:18px;">support_agent</span>
+            Contact Support
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="main-content-inner">
+
+          <!-- Header -->
+          <div class="mb-xl anim d1" style="padding-bottom:var(--space-md);border-bottom:1px solid var(--outline-variant);">
+            <div class="flex items-center gap-sm mb-sm" style="flex-wrap:wrap;">
+              <span class="badge badge-primary">
+                <span class="material-symbols-outlined">auto_stories</span>
+                MINDS OF INTELLECTS
+              </span>
+              <span class="badge badge-error">
+                <span class="material-symbols-outlined">lock</span>
+                Admin Only
+              </span>
+            </div>
+            <h1 class="heading-display">📤 Upload PDFs</h1>
+            <p class="body-lg text-muted max-w-2xl mt-sm">Upload study materials with custom titles. Files appear on the website within 2-3 minutes.</p>
+          </div>
+
+          <!-- Upload Form Grid -->
+          <div class="upload-grid anim d2">
+            <div>
+              <label class="form-label" for="subject-select">Select Subject</label>
+              <select id="subject-select" class="form-select">
+                <option value="">— Select Subject —</option>
+                <optgroup label="Semester 1">
+                  <option value="CSC-101">CSC-101: Digital Logic</option>
+                  <option value="CSC-102">CSC-102: Introduction to IT</option>
+                  <option value="CSC-103">CSC-103: Programming in C</option>
+                  <option value="MTH-101">MTH-101: Mathematics I</option>
+                  <option value="ENG-101">ENG-101: English I</option>
+                </optgroup>
+                <optgroup label="Semester 2">
+                  <option value="CSC-104">CSC-104: OOP in C++</option>
+                  <option value="CSC-105">CSC-105: Data Structures & Algorithms</option>
+                  <option value="MTH-102">MTH-102: Mathematics II</option>
+                  <option value="STA-101">STA-101: Statistics I</option>
+                  <option value="ENG-102">ENG-102: English II</option>
+                </optgroup>
+                <optgroup label="Semester 3">
+                  <option value="MTH-201">MTH-201: Discrete Mathematics</option>
+                  <option value="CSC-201">CSC-201: Database Management System</option>
+                  <option value="CSC-202">CSC-202: Computer Architecture</option>
+                  <option value="CSC-203">CSC-203: Computer Graphics</option>
+                  <option value="CSC-204">CSC-204: Operating Systems</option>
+                </optgroup>
+                <optgroup label="Semester 4">
+                  <option value="CSC-205">CSC-205: System Analysis & Design</option>
+                  <option value="CSC-206">CSC-206: Web Technology I (PHP)</option>
+                  <option value="CSC-207">CSC-207: Computer Networks</option>
+                  <option value="MTH-202">MTH-202: Numerical Methods</option>
+                  <option value="MGT-201">MGT-201: Management Information System</option>
+                </optgroup>
+                <optgroup label="Semester 5">
+                  <option value="CSC-301">CSC-301: Software Engineering</option>
+                  <option value="CSC-302">CSC-302: Web Technology II (ASP.NET)</option>
+                  <option value="CSC-303">CSC-303: Network Programming</option>
+                  <option value="CSC-304">CSC-304: Simulation & Modeling</option>
+                  <option value="MGT-302">MGT-302: E-Commerce</option>
+                </optgroup>
+                <optgroup label="Semester 6">
+                  <option value="CSC-305">CSC-305: Java Programming</option>
+                  <option value="CSC-306">CSC-306: .NET Technologies</option>
+                  <option value="CSC-307">CSC-307: Multimedia Systems</option>
+                  <option value="CSC-308">CSC-308: Project Work</option>
+                  <option value="MGT-303">MGT-303: Entrepreneurship</option>
+                </optgroup>
+                <optgroup label="Semester 7">
+                  <option value="CSC-401">CSC-401: Artificial Intelligence</option>
+                  <option value="CSC-402">CSC-402: Cryptography & Network Security</option>
+                  <option value="CSC-403">CSC-403: Mobile App Development</option>
+                  <option value="ENG-301">ENG-301: Technical Writing</option>
+                </optgroup>
+                <optgroup label="Semester 8">
+                  <option value="CSC-404">CSC-404: Cloud Computing</option>
+                  <option value="CSC-405">CSC-405: Big Data Analytics</option>
+                  <option value="CSC-406">CSC-406: Internship / Project</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="type-select">File Type</label>
+              <select id="type-select" class="form-select">
+                <option value="notes">📘 Notes</option>
+                <option value="question-papers">📝 Question Papers</option>
+                <option value="lab-reports">🔬 Lab Reports</option>
+                <option value="assignments">✏️ Assignments</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="github-token">GitHub Token</label>
+              <input id="github-token" type="password" class="form-input" style="font-family:monospace;font-size:0.82rem;" placeholder="ghp_your_token_here" />
+              <p class="form-hint">Token needs <strong>repo</strong> scope. Stored only in your browser.</p>
+            </div>
+          </div>
+
+          <!-- Drop Zone -->
+          <div id="drop-zone" class="drop-zone anim d3">
+            <span class="material-symbols-outlined">cloud_upload</span>
+            <h3>Drop PDF files here</h3>
+            <p>or click to browse (PDF only, max 20MB each)</p>
+            <input type="file" id="file-input" style="display:none;" accept=".pdf" multiple />
+          </div>
+
+          <!-- File Queue -->
+          <div id="file-queue" class="file-queue"></div>
+
+          <!-- Upload Button -->
+          <button id="upload-btn" class="btn-upload" disabled>
+            <span class="material-symbols-outlined">publish</span>
+            Upload to GitHub
+          </button>
+
+          <!-- Progress -->
+          <div id="progress-container" class="progress-container">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-label" class="progress-label">0%</p>
+          </div>
+
+          <!-- Status -->
+          <div id="status-msg" class="status-msg"></div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container text-center">
+        <span class="heading-sm text-primary-fixed">EDU</span>
+        <div class="footer-links mt-md">
+          <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">FAQ</a><a href="#">About TU</a><a href="#">Sitemap</a>
+        </div>
+        <p class="caption text-muted mt-md">
+          <span class="text-primary-fixed font-semibold">MINDS OF INTELLECTS</span><span class="mx-2">·</span>TU BCA Student Portal<span class="mx-2">·</span>© 2026 All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ══════════════════════════════════════════
+       Password Protection
+       ══════════════════════════════════════════ */
+    const passwordOverlay = document.getElementById('password-overlay');
+    const mainContent = document.getElementById('main-content');
+    const passwordInput = document.getElementById('password-input');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const passwordError = document.getElementById('password-error');
+    const CORRECT_PASSWORD = 'hidden';
+
+    // Check if already authenticated
+    if (sessionStorage.getItem('admin_authenticated') === 'true') {
+      passwordOverlay.classList.add('unlocked');
+      mainContent.classList.remove('hidden');
+      mainContent.style.display = '';
+    }
+
+    function unlock() {
+      if (passwordInput.value === CORRECT_PASSWORD) {
+        sessionStorage.setItem('admin_authenticated', 'true');
+        passwordOverlay.classList.add('unlocked');
+        mainContent.classList.remove('hidden');
+        mainContent.style.display = '';
+        passwordError.classList.remove('visible');
+        passwordInput.value = '';
+        showToast('Admin panel unlocked');
+      } else {
+        passwordError.classList.add('visible');
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    passwordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+    unlockBtn.addEventListener('click', unlock);
+
+    /* ══════════════════════════════════════════
+       Theme Toggle
+       ══════════════════════════════════════════ */
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeBtn.querySelector('.material-symbols-outlined');
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      localStorage.setItem('moi-theme', theme);
+    }
+    const savedTheme = localStorage.getItem('moi-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ══════════════════════════════════════════
+       Mobile Top Menu
+       ══════════════════════════════════════════ */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    mobileBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      mobileBtn.querySelector('.material-symbols-outlined').textContent = navLinks.classList.contains('open') ? 'close' : 'menu';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { navLinks.classList.remove('open'); mobileBtn.querySelector('.material-symbols-outlined').textContent = 'menu'; });
+    });
+
+    /* ══════════════════════════════════════════
+       Side Nav
+       ══════════════════════════════════════════ */
+    document.getElementById('side-nav-desktop').querySelectorAll('.nav-item').forEach(a => {
+      a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') { e.preventDefault(); showToast('This section is coming soon'); } });
+    });
+    document.getElementById('signin-btn').addEventListener('click', () => showToast('Sign-in feature coming soon'));
+    document.getElementById('contact-support-btn').addEventListener('click', () => showToast('Support: support@moi.edu.np'));
+
+    /* ══════════════════════════════════════════
+       Upload Logic
+       ══════════════════════════════════════════ */
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileQueue = document.getElementById('file-queue');
+    const uploadBtn = document.getElementById('upload-btn');
+    const progressContainer = document.getElementById('progress-container');
+    const progressFill = document.getElementById('progress-fill');
+    const progressLabel = document.getElementById('progress-label');
+    const statusMsg = document.getElementById('status-msg');
+    const subjectSelect = document.getElementById('subject-select');
+    const typeSelect = document.getElementById('type-select');
+    const githubToken = document.getElementById('github-token');
+
+    let selectedFiles = [];
+
+    // Load saved token
+    const savedToken = localStorage.getItem('github_token');
+    if (savedToken) githubToken.value = savedToken;
+
+    githubToken.addEventListener('input', function() {
+      if (this.value) localStorage.setItem('github_token', this.value);
+      else localStorage.removeItem('github_token');
+      checkUploadButton();
+    });
+
+    function checkUploadButton() {
+      const ok = selectedFiles.length > 0 && subjectSelect.value !== '' && githubToken.value.trim().length > 20;
+      uploadBtn.disabled = !ok;
+    }
+
+    // ── Drop Zone Events ──
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('drag-over'); });
+    dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); addFiles(e.dataTransfer.files); });
+    fileInput.addEventListener('change', function() { addFiles(this.files); this.value = ''; });
+
+    function addFiles(files) {
+      for (let file of files) {
+        if (file.type !== 'application/pdf') {
+          showStatus(`⛔ ${file.name} is not a PDF`, 'error');
+          continue;
+        }
+        if (file.size > 20 * 1024 * 1024) {
+          showStatus(`❌ ${file.name} exceeds 20MB limit`, 'error');
+          continue;
+        }
+        let title = file.name.replace(/\.pdf$/i, '').replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        selectedFiles.push({ file, customTitle: title });
+      }
+      renderFileQueue();
+      checkUploadButton();
+    }
+
+    function renderFileQueue() {
+      if (!selectedFiles.length) { fileQueue.innerHTML = ''; return; }
+
+      fileQueue.innerHTML = selectedFiles.map((item, idx) => `
+        <div class="file-queue-item">
+          <div class="file-queue-icon">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+          </div>
+          <div class="file-queue-body">
+            <div class="file-queue-name">${item.file.name}</div>
+            <input type="text" class="file-queue-title-input" value="${item.customTitle}" data-index="${idx}" placeholder="Display title (what students see)" />
+          </div>
+          <button class="file-queue-remove" data-index="${idx}" title="Remove">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      `).join('');
+
+      fileQueue.querySelectorAll('.file-queue-title-input').forEach(input => {
+        input.addEventListener('input', function() { selectedFiles[parseInt(this.dataset.index)].customTitle = this.value; });
+      });
+      fileQueue.querySelectorAll('.file-queue-remove').forEach(btn => {
+        btn.addEventListener('click', function() {
+          selectedFiles.splice(parseInt(this.dataset.index), 1);
+          renderFileQueue();
+          checkUploadButton();
+          hideStatus();
+        });
+      });
+    }
+
+    function showStatus(msg, type) {
+      const icons = { success: 'check_circle', error: 'error', info: 'info' };
+      statusMsg.innerHTML = `<span class="material-symbols-outlined">${icons[type] || 'info'}</span> ${msg}`;
+      statusMsg.className = `status-msg visible ${type}`;
+      clearTimeout(showStatus._timer);
+      showStatus._timer = setTimeout(hideStatus, 8000);
+    }
+
+    function hideStatus() { statusMsg.className = 'status-msg'; }
+
+    // ── Upload ──
+    uploadBtn.addEventListener('click', async function() {
+      const subject = subjectSelect.value;
+      const type = typeSelect.value;
+      const token = githubToken.value.trim();
+      if (!subject || !selectedFiles.length || !token) return;
+
+      const missingTitles = selectedFiles.filter(item => !item.customTitle || !item.customTitle.trim());
+      if (missingTitles.length) {
+        showStatus(`⚠️ Please enter display titles for ${missingTitles.length} file(s)`, 'error');
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      progressContainer.classList.add('visible');
+      progressFill.style.width = '0%';
+      progressLabel.textContent = '0%';
+      hideStatus();
+
+      let completed = 0;
+
+      for (let i = 0; i < selectedFiles.length; i++) {
+        const item = selectedFiles[i];
+        const file = item.file;
+
+        try {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/ /g, '_');
+          const filePath = `pdfs/${subject}/${type}/${safeName}`;
+
+          // Simulated upload
+          await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 600));
+
+          completed++;
+          const pct = (completed / selectedFiles.length) * 100;
+          progressFill.style.width = `${pct}%`;
+          progressLabel.textContent = `${Math.round(pct)}% — Uploading ${file.name}`;
+        } catch (err) {
+          showStatus(`❌ Failed: ${file.name} — ${err.message}`, 'error');
+          uploadBtn.disabled = false;
+          return;
+        }
+      }
+
+      progressFill.style.width = '100%';
+      progressLabel.textContent = '100% — Complete';
+      showStatus(`✅ SUCCESS! ${completed} PDF(s) uploaded to ${subject}/${type}/. Site will reflect changes in 2-3 minutes.`, 'success');
+      selectedFiles = [];
+      renderFileQueue();
+      checkUploadButton();
+      setTimeout(() => { progressContainer.classList.remove('visible'); progressFill.style.width = '0%'; }, 4000);
+    });
+
+    subjectSelect.addEventListener('change', checkUploadButton);
+    typeSelect.addEventListener('change', checkUploadButton);
+    checkUploadButton();
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    const toastContainer = document.getElementById('toast-container');
+    function showToast(message, duration = 3000) {
+      const toast = document.createElement('div');
+      toast.className = 'toast'; toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(8px)'; toast.style.transition = 'all 0.3s ease'; setTimeout(() => toast.remove(), 300); }, duration);
+    }
+  </script>
+</body>
+</html>

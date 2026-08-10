@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Video Lectures — MINDS OF INTELLECTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       Design Token System
+       ══════════════════════════════════════════ */
+    :root {
+      --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+      --radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:28px;--radius-full:9999px;
+      --transition-fast:150ms cubic-bezier(0.2,0,0,1);
+      --transition-med:300ms cubic-bezier(0.2,0,0,1);
+      --transition-slow:500ms cubic-bezier(0.2,0,0,1);
+      --font-display:'Hanken Grotesk',sans-serif;
+      --font-body:'Inter',sans-serif;
+      --container-max:1200px;
+      --side-nav-width:260px;
+    }
+    [data-theme="light"] {
+      --primary:#003B7B;--primary-container:#D4E3FF;--on-primary:#FFFFFF;--on-primary-container:#001B3D;
+      --secondary:#535F70;--secondary-container:#D7E3F8;--on-secondary-container:#101C2B;
+      --surface:#F8F9FF;--surface-dim:#D7D9E0;--surface-container-lowest:#FFFFFF;
+      --surface-container-low:#F1F3FA;--surface-container:#EBEDF4;--surface-container-high:#E5E7EE;
+      --surface-variant:#DFE2EB;--on-surface:#1A1C20;--on-surface-variant:#43474E;
+      --outline:#73777F;--outline-variant:#C3C6CF;
+      --error:#BA1A1A;--error-container:#FFDAD6;
+      --success:#006D3B;--success-container:#95F7B7;
+      --warning:#7C5800;--warning-container:#FFDEA6;
+      --inverse-surface:#2F3033;--inverse-on-surface:#F0F0F7;
+      --primary-fixed:#D4E3FF;--primary-fixed-dim:#A4C9FF;
+      --shadow:rgba(0,0,0,0.08);--shadow-md:rgba(0,0,0,0.12);
+      --glow-primary:rgba(0,59,123,0.12);--nav-bg:rgba(248,249,255,0.82);
+      --card-hover-border:rgba(0,59,123,0.3);--side-bg:#F1F3FA;
+      --subject-hover:rgba(0,59,123,0.04);--chip-bg:var(--surface-variant);
+      --modal-scrim:rgba(0,0,0,0.6);
+    }
+    [data-theme="dark"] {
+      --primary:#A4C9FF;--primary-container:#004BA0;--on-primary:#003258;--on-primary-container:#D4E3FF;
+      --secondary:#BCC7DB;--secondary-container:#3B4858;--on-secondary-container:#D7E3F8;
+      --surface:#111318;--surface-dim:#111318;--surface-container-lowest:#0C0E13;
+      --surface-container-low:#191C20;--surface-container:#1D2024;--surface-container-high:#272A2F;
+      --surface-variant:#43474E;--on-surface:#E2E2E9;--on-surface-variant:#C3C6CF;
+      --outline:#8D9199;--outline-variant:#43474E;
+      --error:#FFB4AB;--error-container:#93000A;
+      --success:#7DDB9E;--success-container:#005229;
+      --warning:#FFD06A;--warning-container:#5C4200;
+      --inverse-surface:#E2E2E9;--inverse-on-surface:#2F3033;
+      --primary-fixed:#004BA0;--primary-fixed-dim:#003258;
+      --shadow:rgba(0,0,0,0.3);--shadow-md:rgba(0,0,0,0.45);
+      --glow-primary:rgba(164,201,255,0.1);--nav-bg:rgba(17,19,24,0.85);
+      --card-hover-border:rgba(164,201,255,0.3);--side-bg:#15171D;
+      --subject-hover:rgba(164,201,255,0.06);--chip-bg:var(--surface-container-high);
+      --modal-scrim:rgba(0,0,0,0.75);
+    }
+
+    /* ══════════════════════════════════════════
+       Reset & Base
+       ══════════════════════════════════════════ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+    body{font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--on-surface);background:var(--surface);min-height:100vh;display:flex;flex-direction:column;transition:background var(--transition-med),color var(--transition-med);}
+    a{color:var(--primary);text-decoration:none;transition:color var(--transition-fast);}
+    a:hover{text-decoration:underline;}
+    .container{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-lg);}
+    .heading-display{font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1.12;letter-spacing:-0.03em;}
+    .heading-lg{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;}
+    .heading-sm{font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
+    .heading-xs{font-family:var(--font-display);font-size:0.9rem;font-weight:600;}
+    .body-lg{font-size:1rem;line-height:1.7;}
+    .body-sm{font-size:0.82rem;}
+    .caption{font-size:0.72rem;letter-spacing:0.02em;}
+    .text-muted{color:var(--on-surface-variant);}
+    .text-primary{color:var(--primary);}
+    .text-primary-fixed{color:var(--primary);}
+    .flex{display:flex;}.flex-1{flex:1;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}
+    .gap-xs{gap:var(--space-xs);}.gap-sm{gap:var(--space-sm);}.gap-md{gap:var(--space-md);}.gap-lg{gap:var(--space-lg);}
+    .mt-sm{margin-top:var(--space-sm);}.mt-md{margin-top:var(--space-md);}.mt-lg{margin-top:var(--space-lg);}.mt-xl{margin-top:var(--space-xl);}.mt-auto{margin-top:auto;}
+    .mb-sm{margin-bottom:var(--space-sm);}.mb-md{margin-bottom:var(--space-md);}.mb-lg{margin-bottom:var(--space-lg);}.mb-xl{margin-bottom:var(--space-xl);}
+    .py-xl{padding-top:var(--space-xl);padding-bottom:var(--space-xl);}
+    .mx-auto{margin-left:auto;margin-right:auto;}
+    .max-w-2xl{max-width:672px;}
+    .text-center{text-align:center;}
+    .w-full{width:100%;}.hidden{display:none!important;}
+    .mx-2{margin-left:8px;margin-right:8px;}
+    .font-bold{font-weight:700;}.font-semibold{font-weight:600;}
+    .text-sm{font-size:0.875rem;}
+    .p-2{padding:var(--space-sm);}.py-2{padding-top:var(--space-sm);padding-bottom:var(--space-sm);}
+    .px-4{padding-left:var(--space-md);padding-right:var(--space-md);}
+    .rounded-full{border-radius:var(--radius-full);}
+    .w-10{width:40px;}.h-10{height:40px;}
+    @media(min-width:640px){.sm\:inline{display:inline!important;}}
+
+    /* ══════════════════════════════════════════
+       Top Nav
+       ══════════════════════════════════════════ */
+    .top-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-lg);background:var(--nav-bg);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--primary);letter-spacing:-0.03em;text-decoration:none;}
+    .brand:hover{text-decoration:none;}
+    .nav-links{display:flex;align-items:center;gap:var(--space-xs);}
+    .nav-links a{padding:var(--space-sm) var(--space-md);font-size:0.875rem;font-weight:500;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:all var(--transition-fast);text-decoration:none;}
+    .nav-links a:hover{color:var(--primary);background:var(--primary-container);text-decoration:none;}
+    .nav-links a.active{color:var(--primary);background:var(--primary-container);font-weight:600;}
+    #theme-toggle{background:none;border:none;cursor:pointer;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:background var(--transition-fast),color var(--transition-fast);display:flex;align-items:center;justify-content:center;}
+    #theme-toggle:hover{background:var(--surface-variant);color:var(--primary);}
+    #theme-toggle .material-symbols-outlined{font-size:22px;transition:transform var(--transition-med);}
+    #theme-toggle:hover .material-symbols-outlined{transform:rotate(30deg);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:var(--space-xs);padding:10px 24px;background:var(--secondary-container);color:var(--on-secondary-container);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.875rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-secondary:hover{background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;box-shadow:0 2px 8px var(--shadow);}
+    .btn-secondary:active{transform:scale(0.97);}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);padding:10px 20px;background:transparent;color:var(--primary);border:1.5px solid var(--outline-variant);border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-outline:hover{border-color:var(--primary);background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;}
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--on-surface);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);}
+    .mobile-menu-btn:hover{background:var(--surface-variant);}
+    @media(max-width:860px){
+      .nav-links{display:none;}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant);padding:var(--space-sm);box-shadow:0 8px 24px var(--shadow-md);}
+      .nav-links.open a{width:100%;padding:var(--space-md);border-radius:var(--radius-md);}
+      .mobile-menu-btn{display:flex;}
+    }
+
+    /* ══════════════════════════════════════════
+       Badge
+       ══════════════════════════════════════════ */
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
+    .badge-primary{background:var(--primary-container);color:var(--on-primary-container);}
+    .badge-secondary{background:var(--secondary-container);color:var(--on-secondary-container);}
+    .badge .material-symbols-outlined{font-size:14px;}
+
+    /* ══════════════════════════════════════════
+       Page Layout
+       ══════════════════════════════════════════ */
+    .page-layout{display:flex;flex:1;max-width:var(--container-max);margin:0 auto;width:100%;padding:0 var(--space-lg);}
+    .side-nav{width:var(--side-nav-width);flex-shrink:0;padding:var(--space-lg) var(--space-md);border-right:1px solid var(--outline-variant);background:var(--side-bg);display:flex;flex-direction:column;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;transition:background var(--transition-med);}
+    .side-avatar{width:40px;height:40px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:0.85rem;}
+    .nav-item{display:flex;align-items:center;gap:var(--space-sm);padding:10px var(--space-md);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;color:var(--on-surface-variant);transition:all var(--transition-fast);text-decoration:none;margin-bottom:2px;}
+    .nav-item .material-symbols-outlined{font-size:20px;}
+    .nav-item:hover{background:var(--subject-hover);color:var(--primary);text-decoration:none;}
+    .nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:600;}
+    .side-divider{height:1px;background:var(--outline-variant);margin:var(--space-md)0;}
+    .main-content{flex:1;padding:var(--space-xl) 0 var(--space-2xl);min-width:0;}
+    .main-content-inner{padding:0 var(--space-xl);}
+    @media(max-width:900px){.side-nav{display:none;}.main-content-inner{padding:0;}}
+    .mobile-side-toggle{display:none;margin-bottom:var(--space-lg);}
+    .mobile-side-toggle button{display:inline-flex;align-items:center;gap:var(--space-sm);padding:10px 20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.85rem;font-weight:500;color:var(--on-surface);cursor:pointer;transition:all var(--transition-fast);}
+    .mobile-side-toggle button:hover{border-color:var(--primary);color:var(--primary);}
+    .mobile-side-toggle button .material-symbols-outlined{font-size:20px;}
+    @media(max-width:900px){.mobile-side-toggle{display:block;}}
+    .side-drawer-overlay{display:none;position:fixed;inset:0;background:var(--shadow-md);z-index:150;opacity:0;transition:opacity var(--transition-med);}
+    .side-drawer-overlay.open{display:block;opacity:1;}
+    .side-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--side-bg);z-index:151;padding:var(--space-lg) var(--space-md);transform:translateX(-100%);transition:transform var(--transition-med);display:flex;flex-direction:column;overflow-y:auto;}
+    .side-drawer.open{transform:translateX(0);}
+    .side-drawer-close{align-self:flex-end;background:none;border:none;color:var(--on-surface-variant);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);margin-bottom:var(--space-sm);}
+    .side-drawer-close:hover{background:var(--surface-variant);}
+
+    /* ══════════════════════════════════════════
+       Filter Pills
+       ══════════════════════════════════════════ */
+    .filter-bar{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-xl);}
+    .filter-pill{display:inline-flex;align-items:center;gap:4px;padding:8px 20px;border-radius:var(--radius-full);background:var(--surface-container-lowest);border:1px solid var(--outline-variant);color:var(--on-surface-variant);font-family:var(--font-body);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);}
+    .filter-pill:hover{border-color:var(--card-hover-border);color:var(--primary);}
+    .filter-pill.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary);}
+    .filter-pill .material-symbols-outlined{font-size:16px;}
+
+    /* ══════════════════════════════════════════
+       Video Grid
+       ══════════════════════════════════════════ */
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);}
+    @media(max-width:1024px){.video-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:600px){.video-grid{grid-template-columns:1fr;}}
+
+    .video-card{background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all var(--transition-med);}
+    .video-card:hover{border-color:var(--card-hover-border);box-shadow:0 12px 36px var(--shadow-md);transform:translateY(-4px);}
+    .video-thumb{position:relative;overflow:hidden;}
+    .video-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform var(--transition-slow);}
+    .video-card:hover .video-thumb img{transform:scale(1.05);}
+    .play-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--transition-med);}
+    .video-card:hover .play-overlay{opacity:1;}
+    .play-overlay .material-symbols-outlined{font-size:56px;color:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));transition:transform var(--transition-fast);}
+    .video-card:hover .play-overlay .material-symbols-outlined{transform:scale(1.1);}
+    .video-duration{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.75);color:#fff;font-size:0.72rem;font-weight:600;padding:3px 8px;border-radius:var(--radius-sm);}
+    .video-body{padding:var(--space-md) var(--space-lg) var(--space-lg);}
+    .video-badges{display:flex;gap:var(--space-sm);margin-bottom:var(--space-sm);}
+    .video-body h3{font-family:var(--font-display);font-size:0.92rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .video-body p{font-size:0.78rem;color:var(--on-surface-variant);margin-top:var(--space-xs);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+    /* Video hidden by filter */
+    .video-card.filtered-out{display:none;}
+
+    /* ══════════════════════════════════════════
+       Video Count Bar
+       ══════════════════════════════════════════ */
+    .video-count-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md);font-size:0.82rem;color:var(--on-surface-variant);}
+    .video-count-bar strong{color:var(--on-surface);}
+
+    /* ══════════════════════════════════════════
+       Empty State
+       ══════════════════════════════════════════ */
+    .empty-state{text-align:center;padding:var(--space-2xl) var(--space-lg);color:var(--on-surface-variant);}
+    .empty-state .material-symbols-outlined{font-size:56px;display:block;margin:0 auto var(--space-md);opacity:0.3;}
+    .empty-state h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--on-surface);margin-bottom:var(--space-xs);}
+    .empty-state p{font-size:0.85rem;}
+
+    /* ══════════════════════════════════════════
+       Video Modal
+       ══════════════════════════════════════════ */
+    .video-modal-overlay{position:fixed;inset:0;background:var(--modal-scrim);z-index:300;display:flex;align-items:center;justify-content:center;padding:var(--space-lg);opacity:0;pointer-events:none;transition:opacity var(--transition-med);}
+    .video-modal-overlay.open{opacity:1;pointer-events:auto;}
+    .video-modal{background:var(--surface-container-lowest);border-radius:var(--radius-lg);overflow:hidden;width:100%;max-width:900px;box-shadow:0 24px 80px rgba(0,0,0,0.4);transform:translateY(24px) scale(0.97);transition:transform var(--transition-med);}
+    .video-modal-overlay.open .video-modal{transform:translateY(0) scale(1);}
+    .video-modal-header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--outline-variant);}
+    .video-modal-header h3{font-family:var(--font-display);font-size:0.95rem;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .video-modal-close{background:none;border:none;color:var(--on-surface-variant);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);transition:all var(--transition-fast);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .video-modal-close:hover{background:var(--surface-variant);color:var(--on-surface);}
+    .video-modal-body{position:relative;padding-bottom:56.25%;height:0;background:#000;}
+    .video-modal-body iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+    .video-modal-footer{display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-lg);border-top:1px solid var(--outline-variant);}
+    .video-modal-footer a{display:inline-flex;align-items:center;gap:4px;font-size:0.82rem;font-weight:600;color:var(--primary);}
+    .video-modal-footer a:hover{text-decoration:none;}
+    .video-modal-footer a .material-symbols-outlined{font-size:16px;}
+
+    /* ══════════════════════════════════════════
+       Footer
+       ══════════════════════════════════════════ */
+    .footer{margin-top:auto;padding:var(--space-xl) var(--space-lg);background:var(--surface-container);border-top:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);}
+    .footer-links a{font-size:0.8rem;color:var(--on-surface-variant);transition:color var(--transition-fast);}
+    .footer-links a:hover{color:var(--primary);text-decoration:none;}
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    .toast-container{position:fixed;bottom:var(--space-lg);right:var(--space-lg);z-index:400;display:flex;flex-direction:column;gap:var(--space-sm);}
+    .toast{padding:var(--space-md) var(--space-lg);background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;box-shadow:0 8px 24px var(--shadow-md);animation:fadeInUp 0.3s ease both;max-width:360px;}
+
+    /* ══════════════════════════════════════════
+       Animations
+       ══════════════════════════════════════════ */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .anim{opacity:0;animation:fadeInUp 0.55s cubic-bezier(0.2,0,0,1) both;}
+    .d1{animation-delay:0.05s;}.d2{animation-delay:0.1s;}.d3{animation-delay:0.15s;}.d4{animation-delay:0.2s;}
+
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:var(--radius-full);}
+    ::-webkit-scrollbar-thumb:hover{background:var(--outline);}
+    ::selection{background:var(--primary-container);color:var(--on-primary-container);}
+  </style>
+</head>
+<body>
+
+  <!-- ─── Top Nav ─── -->
+  <nav class="top-nav">
+    <div class="flex items-center gap-md">
+      <a class="brand" href="index.html">EDU</a>
+      <span class="caption text-muted hidden sm:inline">· TU BCA Portal</span>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="semesters.html">BCA Semesters</a>
+      <a href="videos.html" class="active">Videos</a>
+      <a href="curriculum.html">Syllabus</a>
+      <a href="notices.html">Notices</a>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button id="theme-toggle" class="p-2 rounded-full" aria-label="Toggle theme">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+      <button class="btn-secondary py-2 px-4 text-sm" id="signin-btn">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- ─── Page Layout ─── -->
+  <div class="page-layout">
+
+    <!-- Side Nav (Desktop) -->
+    <aside class="side-nav" id="side-nav-desktop">
+      <div class="flex items-center gap-sm mb-lg">
+        <div class="side-avatar">TU</div>
+        <div><h3 class="heading-sm text-primary">BCA Portal</h3><p class="caption text-muted">Tribhuvan University</p></div>
+      </div>
+      <nav>
+        <a class="nav-item" href="curriculum.html"><span class="material-symbols-outlined">download</span> Syllabus Downloads</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">help_outline</span> Class Inquiries</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">location_on</span> Exam Centers</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">assessment</span> Result Tracker</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">calendar_month</span> Academic Calendar</a>
+      </nav>
+      <div class="side-divider"></div>
+      <nav>
+        <a class="nav-item" href="notices.html"><span class="material-symbols-outlined">campaign</span> Notices</a>
+        <a class="nav-item active" href="videos.html"><span class="material-symbols-outlined">play_circle</span> Video Lectures</a>
+      </nav>
+      <div class="mt-auto pt-md">
+        <button class="btn-outline w-full" id="contact-support-btn">
+          <span class="material-symbols-outlined" style="font-size:18px;">support_agent</span>
+          Contact Support
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="main-content-inner">
+
+        <!-- Mobile side toggle -->
+        <div class="mobile-side-toggle" id="mobile-side-toggle">
+          <button><span class="material-symbols-outlined">menu</span> Browse Sidebar</button>
+        </div>
+
+        <!-- Header -->
+        <div class="mb-xl anim d1">
+          <span class="badge badge-primary mb-sm">
+            <span class="material-symbols-outlined">auto_stories</span>
+            MINDS OF INTELLECTS
+          </span>
+          <h1 class="heading-display mt-sm">🎬 Video Lectures</h1>
+          <p class="body-lg text-muted max-w-2xl mt-sm">Watch full courses and tutorials organized by semester. Click any video to start watching right here.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar anim d2" id="filter-bar">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Video Count -->
+        <div class="video-count-bar anim d3" id="video-count-bar">
+          <span>Showing <strong id="visible-count">0</strong> videos</span>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="video-grid anim d3" id="video-grid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="empty-state">
+          <span class="material-symbols-outlined">video_library</span>
+          <h3>No videos found</h3>
+          <p>No video lectures available for this semester yet.</p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="video-modal-overlay" id="video-modal">
+    <div class="video-modal">
+      <div class="video-modal-header">
+        <h3 id="modal-title">Video Title</h3>
+        <button class="video-modal-close" id="modal-close" aria-label="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="video-modal-body">
+        <iframe id="modal-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-modal-footer">
+        <a href="#" id="modal-youtube-link" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined">open_in_new</span>
+          Watch on YouTube
+        </a>
+        <span class="caption text-muted" id="modal-code-badge"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Side Drawer -->
+  <div class="side-drawer-overlay" id="side-drawer-overlay"></div>
+  <div class="side-drawer" id="side-drawer">
+    <button class="side-drawer-close" id="side-drawer-close" aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+    <div class="flex items-center gap-sm mb-lg">
+      <div class="side-avatar">TU</div>
+      <div><h3 class="heading-sm text-primary">BCA Portal</h3><p class="caption text-muted">Tribhuvan University</p></div>
+    </div>
+    <nav>
+      <a class="nav-item" href="curriculum.html"><span class="material-symbols-outlined">download</span> Syllabus Downloads</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">help_outline</span> Class Inquiries</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">location_on</span> Exam Centers</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">assessment</span> Result Tracker</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">calendar_month</span> Academic Calendar</a>
+      <div class="side-divider"></div>
+      <a class="nav-item active" href="videos.html"><span class="material-symbols-outlined">play_circle</span> Video Lectures</a>
+      <a class="nav-item" href="notices.html"><span class="material-symbols-outlined">campaign</span> Notices</a>
+    </nav>
+    <div class="mt-auto pt-md">
+      <button class="btn-outline w-full"><span class="material-symbols-outlined" style="font-size:18px;">support_agent</span> Contact Support</button>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="container text-center">
+      <span class="heading-sm text-primary-fixed">EDU</span>
+      <div class="footer-links mt-md">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">FAQ</a><a href="#">About TU</a><a href="#">Sitemap</a>
+      </div>
+      <p class="caption text-muted mt-md">
+        <span class="text-primary-fixed font-semibold">MINDS OF INTELLECTS</span><span class="mx-2">·</span>TU BCA Student Portal<span class="mx-2">·</span>© 2026 All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ══════════════════════════════════════════
+       Video Data
+       ══════════════════════════════════════════ */
+    const VIDEOS = [
+      { id: 'rfscVS0vtbw', title: 'C Programming Full Course for Beginners', desc: 'Complete C programming course covering variables, loops, functions, pointers, and file I/O.', semester: 1, code: 'CSC 103', duration: '4:01:33' },
+      { id: 'g9j2gG03SPE', title: 'Digital Logic Design — Full Course', desc: 'Number systems, logic gates, Boolean algebra, combinational and sequential circuits.', semester: 1, code: 'CSC 101', duration: '1:12:45' },
+      { id: 'A3Ffwsnad0k', title: 'Discrete Mathematics Full Course', desc: 'Sets, relations, graph theory, combinatorics, and propositional logic explained.', semester: 2, code: 'MTH 201', duration: '11:52:00' },
+      { id: 'QmnPpKyBM3E', title: 'Java OOP Concepts Explained', desc: 'Classes, inheritance, polymorphism, encapsulation, and abstraction in Java.', semester: 2, code: 'CSC 104', duration: '3:49:00' },
+      { id: 'Bc9PPtx2yqc', title: 'Data Structures and Algorithms in C', desc: 'Arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms with code.', semester: 2, code: 'CSC 105', duration: '8:00:00' },
+      { id: 'HXV3zeQKqGY', title: 'SQL Full Course — Database Management', desc: 'DDL, DML, joins, subqueries, transactions, and normalization.', semester: 3, code: 'CSC 201', duration: '3:49:00' },
+      { id: 'qz0aGYrrlhU', title: 'HTML & CSS Full Course — Web Technology', desc: 'HTML fundamentals, CSS styling, flexbox, grid, and responsive design techniques.', semester: 3, code: 'CSC 203', duration: '6:00:00' },
+      { id: 'tK0U8Fmq0qA', title: 'Operating Systems Full Course', desc: 'Process management, memory management, file systems, scheduling algorithms.', semester: 3, code: 'CSC 204', duration: '4:30:00' },
+      { id: '_uQrJ0TkZlc', title: 'Python Programming Full Course', desc: 'Python syntax, data types, OOP, modules, file handling, and error handling.', semester: 4, code: 'MTH 202', duration: '6:14:07' },
+      { id: 'scrN3uIaXGc', title: 'Computer Networks Explained', desc: 'OSI model, TCP/IP, routing protocols, network security fundamentals.', semester: 4, code: 'CSC 207', duration: '5:20:00' },
+      { id: 'EoYkTz6NIOE', title: 'PHP & MySQL CRUD Tutorial', desc: 'Build a complete CRUD application with PHP and MySQL from scratch.', semester: 4, code: 'CSC 206', duration: '2:45:00' },
+      { id: 'k0FUl-F4jZQ', title: 'Software Engineering Concepts', desc: 'SDLC, requirements engineering, design patterns, testing strategies, Agile.', semester: 5, code: 'CSC 301', duration: '3:30:00' },
+      { id: 'Gh0_6kqn1IE', title: 'ASP.NET Core Full Course', desc: 'MVC pattern, controllers, views, models, Entity Framework, authentication.', semester: 5, code: 'CSC 302', duration: '5:10:00' },
+      { id: 'grEKMHGYyns', title: 'E-Commerce Fundamentals', desc: 'Business models, payment gateways, security, and building an online store.', semester: 5, code: 'MGT 302', duration: '2:00:00' },
+      { id: 'eIrMbAQSU34', title: 'Java Full Course for Beginners', desc: 'Core Java, collections, exception handling, IO streams, and multithreading.', semester: 6, code: 'CSC 305', duration: '9:30:00' },
+      { id: 'CvCiNeLnZ00', title: 'C# and .NET Full Course', desc: 'C# fundamentals, LINQ, async programming, Windows Forms, and ADO.NET.', semester: 6, code: 'CSC 306', duration: '4:15:00' },
+      { id: 'JL_grP4RnJI', title: 'Artificial Intelligence Full Course', desc: 'Search algorithms, knowledge representation, machine learning basics, NLP intro.', semester: 7, code: 'CSC 401', duration: '7:00:00' },
+      { id: '2J13nZgg5bI', title: 'Cryptography & Network Security', desc: 'Symmetric/asymmetric encryption, hashing, digital signatures, SSL/TLS, PKI.', semester: 7, code: 'CSC 402', duration: '3:45:00' },
+      { id: 'fis26HvvDII', title: 'Flutter Mobile App Development', desc: 'Dart basics, widgets, state management, Firebase integration, app deployment.', semester: 7, code: 'CSC 403', duration: '6:40:00' },
+      { id: 'mnYAKnMKMB4', title: 'Cloud Computing Full Course', desc: 'IaaS, PaaS, SaaS, AWS, Azure, virtualization, and cloud architecture.', semester: 8, code: 'CSC 404', duration: '4:50:00' },
+      { id: 'i_GzTzID-bA', title: 'Big Data Analytics with Hadoop & Spark', desc: 'HDFS, MapReduce, Spark, data processing pipelines, and analytics tools.', semester: 8, code: 'CSC 405', duration: '5:30:00' },
+    ];
+
+    /* ══════════════════════════════════════════
+       Render Filter Bar
+       ══════════════════════════════════════════ */
+    const filterBar = document.getElementById('filter-bar');
+    const semesters = [...new Set(VIDEOS.map(v => v.semester))].sort((a, b) => a - b);
+
+    // "All" pill
+    const allPill = document.createElement('button');
+    allPill.className = 'filter-pill active';
+    allPill.dataset.filter = 'all';
+    allPill.innerHTML = '<span class="material-symbols-outlined">video_library</span> All Videos';
+    filterBar.appendChild(allPill);
+
+    semesters.forEach(sem => {
+      const pill = document.createElement('button');
+      pill.className = 'filter-pill';
+      pill.dataset.filter = String(sem);
+      pill.textContent = `Sem ${sem}`;
+      filterBar.appendChild(pill);
+    });
+
+    /* ══════════════════════════════════════════
+       Render Video Grid
+       ══════════════════════════════════════════ */
+    const videoGrid = document.getElementById('video-grid');
+    const visibleCount = document.getElementById('visible-count');
+    const emptyState = document.getElementById('empty-state');
+
+    VIDEOS.forEach((video, i) => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.dataset.semester = String(video.semester);
+      card.dataset.videoId = video.id;
+      card.style.animation = `fadeInUp 0.5s ${Math.min(i * 0.04, 0.6)}s cubic-bezier(0.2,0,0,1) both`;
+
+      card.innerHTML = `
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/${video.id}/mqdefault.jpg" alt="${video.title}" loading="lazy" />
+          <div class="play-overlay">
+            <span class="material-symbols-outlined">play_circle</span>
+          </div>
+          <span class="video-duration">${video.duration}</span>
+        </div>
+        <div class="video-body">
+          <div class="video-badges">
+            <span class="badge badge-primary">Sem ${video.semester}</span>
+            <span class="badge badge-secondary">${video.code}</span>
+          </div>
+          <h3>${video.title}</h3>
+          <p>${video.desc}</p>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openVideoModal(video));
+      videoGrid.appendChild(card);
+    });
+
+    updateVisibleCount();
+
+    /* ══════════════════════════════════════════
+       Filter Logic
+       ══════════════════════════════════════════ */
+    filterBar.addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+
+      filterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const filter = pill.dataset.filter;
+      let count = 0;
+
+      videoGrid.querySelectorAll('.video-card').forEach(card => {
+        if (filter === 'all' || card.dataset.semester === filter) {
+          card.classList.remove('filtered-out');
+          count++;
+        } else {
+          card.classList.add('filtered-out');
+        }
+      });
+
+      updateVisibleCount();
+      emptyState.classList.toggle('hidden', count > 0);
+    });
+
+    function updateVisibleCount() {
+      const visible = videoGrid.querySelectorAll('.video-card:not(.filtered-out)').length;
+      visibleCount.textContent = visible;
+    }
+
+    /* ══════════════════════════════════════════
+       Video Modal
+       ══════════════════════════════════════════ */
+    const modalOverlay = document.getElementById('video-modal');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalTitle = document.getElementById('modal-title');
+    const modalYoutubeLink = document.getElementById('modal-youtube-link');
+    const modalCodeBadge = document.getElementById('modal-code-badge');
+
+    function openVideoModal(video) {
+      modalTitle.textContent = video.title;
+      modalIframe.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
+      modalYoutubeLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+      modalCodeBadge.textContent = `${video.code} · Sem ${video.semester}`;
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+      modalOverlay.classList.remove('open');
+      modalIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeVideoModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeVideoModal();
+    });
+
+    /* ══════════════════════════════════════════
+       Auto-filter from URL param ?sem=N
+       ══════════════════════════════════════════ */
+    const urlSem = new URLSearchParams(window.location.search).get('sem');
+    if (urlSem) {
+      const targetPill = filterBar.querySelector(`.filter-pill[data-filter="${urlSem}"]`);
+      if (targetPill) {
+        targetPill.click();
+        // Scroll to filter bar on mobile
+        if (window.innerWidth < 900) {
+          setTimeout(() => filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
+        }
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       Theme Toggle
+       ══════════════════════════════════════════ */
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeBtn.querySelector('.material-symbols-outlined');
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      localStorage.setItem('moi-theme', theme);
+    }
+    const savedTheme = localStorage.getItem('moi-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ══════════════════════════════════════════
+       Mobile Top Menu
+       ══════════════════════════════════════════ */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    mobileBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      mobileBtn.querySelector('.material-symbols-outlined').textContent = navLinks.classList.contains('open') ? 'close' : 'menu';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { navLinks.classList.remove('open'); mobileBtn.querySelector('.material-symbols-outlined').textContent = 'menu'; });
+    });
+
+    /* ══════════════════════════════════════════
+       Mobile Side Drawer
+       ══════════════════════════════════════════ */
+    const drawerOverlay = document.getElementById('side-drawer-overlay');
+    const drawer = document.getElementById('side-drawer');
+    function openDrawer() { drawerOverlay.classList.add('open'); drawer.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeDrawer() { drawerOverlay.classList.remove('open'); drawer.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('mobile-side-toggle').querySelector('button').addEventListener('click', openDrawer);
+    document.getElementById('side-drawer-close').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('.nav-item').forEach(a => {
+      a.addEventListener('click', () => { if (a.getAttribute('href') === '#') { closeDrawer(); showToast('This section is coming soon'); } else closeDrawer(); });
+    });
+    document.getElementById('side-nav-desktop').querySelectorAll('.nav-item').forEach(a => {
+      a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') { e.preventDefault(); showToast('This section is coming soon'); } });
+    });
+
+    /* ══════════════════════════════════════════
+       Buttons
+       ══════════════════════════════════════════ */
+    document.getElementById('signin-btn').addEventListener('click', () => showToast('Sign-in feature coming soon. Stay tuned!'));
+    document.getElementById('contact-support-btn').addEventListener('click', () => showToast('Support channel opening soon. Contact: support@moi.edu.np'));
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    const toastContainer = document.getElementById('toast-container');
+    function showToast(message, duration = 3500) {
+      const toast = document.createElement('div');
+      toast.className = 'toast'; toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(8px)'; toast.style.transition = 'all 0.3s ease'; setTimeout(() => toast.remove(), 300); }, duration);
+    }
+  </script>
+</body>
+</html>

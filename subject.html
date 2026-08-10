@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Subject — MINDS OF INTELLECTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       Design Token System (consistent with all pages)
+       ══════════════════════════════════════════ */
+    :root {
+      --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
+      --radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:28px;--radius-full:9999px;
+      --transition-fast:150ms cubic-bezier(0.2,0,0,1);
+      --transition-med:300ms cubic-bezier(0.2,0,0,1);
+      --transition-slow:500ms cubic-bezier(0.2,0,0,1);
+      --font-display:'Hanken Grotesk',sans-serif;
+      --font-body:'Inter',sans-serif;
+      --container-max:1200px;
+      --side-nav-width:260px;
+    }
+    [data-theme="light"] {
+      --primary:#003B7B;--primary-container:#D4E3FF;--on-primary:#FFFFFF;--on-primary-container:#001B3D;
+      --secondary:#535F70;--secondary-container:#D7E3F8;--on-secondary-container:#101C2B;
+      --surface:#F8F9FF;--surface-dim:#D7D9E0;--surface-container-lowest:#FFFFFF;
+      --surface-container-low:#F1F3FA;--surface-container:#EBEDF4;--surface-container-high:#E5E7EE;
+      --surface-variant:#DFE2EB;--on-surface:#1A1C20;--on-surface-variant:#43474E;
+      --outline:#73777F;--outline-variant:#C3C6CF;
+      --error:#BA1A1A;--error-container:#FFDAD6;
+      --success:#006D3B;--success-container:#95F7B7;
+      --warning:#7C5800;--warning-container:#FFDEA6;
+      --inverse-surface:#2F3033;--inverse-on-surface:#F0F0F7;
+      --primary-fixed:#D4E3FF;--primary-fixed-dim:#A4C9FF;
+      --shadow:rgba(0,0,0,0.08);--shadow-md:rgba(0,0,0,0.12);
+      --glow-primary:rgba(0,59,123,0.12);--nav-bg:rgba(248,249,255,0.82);
+      --card-hover-border:rgba(0,59,123,0.3);--side-bg:#F1F3FA;
+      --subject-hover:rgba(0,59,123,0.04);--chip-bg:var(--surface-variant);
+    }
+    [data-theme="dark"] {
+      --primary:#A4C9FF;--primary-container:#004BA0;--on-primary:#003258;--on-primary-container:#D4E3FF;
+      --secondary:#BCC7DB;--secondary-container:#3B4858;--on-secondary-container:#D7E3F8;
+      --surface:#111318;--surface-dim:#111318;--surface-container-lowest:#0C0E13;
+      --surface-container-low:#191C20;--surface-container:#1D2024;--surface-container-high:#272A2F;
+      --surface-variant:#43474E;--on-surface:#E2E2E9;--on-surface-variant:#C3C6CF;
+      --outline:#8D9199;--outline-variant:#43474E;
+      --error:#FFB4AB;--error-container:#93000A;
+      --success:#7DDB9E;--success-container:#005229;
+      --warning:#FFD06A;--warning-container:#5C4200;
+      --inverse-surface:#E2E2E9;--inverse-on-surface:#2F3033;
+      --primary-fixed:#004BA0;--primary-fixed-dim:#003258;
+      --shadow:rgba(0,0,0,0.3);--shadow-md:rgba(0,0,0,0.45);
+      --glow-primary:rgba(164,201,255,0.1);--nav-bg:rgba(17,19,24,0.85);
+      --card-hover-border:rgba(164,201,255,0.3);--side-bg:#15171D;
+      --subject-hover:rgba(164,201,255,0.06);--chip-bg:var(--surface-container-high);
+    }
+
+    /* ══════════════════════════════════════════
+       Reset & Base
+       ══════════════════════════════════════════ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+    body{font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--on-surface);background:var(--surface);min-height:100vh;display:flex;flex-direction:column;transition:background var(--transition-med),color var(--transition-med);}
+    a{color:var(--primary);text-decoration:none;transition:color var(--transition-fast);}
+    a:hover{text-decoration:underline;}
+    .container{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-lg);}
+
+    .heading-display{font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1.12;letter-spacing:-0.03em;}
+    .heading-lg{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;}
+    .heading-sm{font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
+    .heading-xs{font-family:var(--font-display);font-size:0.9rem;font-weight:600;}
+    .body-lg{font-size:1rem;line-height:1.7;}
+    .body-sm{font-size:0.82rem;}
+    .caption{font-size:0.72rem;letter-spacing:0.02em;}
+    .text-muted{color:var(--on-surface-variant);}
+    .text-primary{color:var(--primary);}
+    .text-primary-fixed{color:var(--primary);}
+
+    .flex{display:flex;}.flex-1{flex:1;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}
+    .gap-xs{gap:var(--space-xs);}.gap-sm{gap:var(--space-sm);}.gap-md{gap:var(--space-md);}.gap-lg{gap:var(--space-lg);}
+    .mt-xs{margin-top:var(--space-xs);}.mt-sm{margin-top:var(--space-sm);}.mt-md{margin-top:var(--space-md);}
+    .mt-lg{margin-top:var(--space-lg);}.mt-xl{margin-top:var(--space-xl);}.mt-auto{margin-top:auto;}
+    .mb-xs{margin-bottom:var(--space-xs);}.mb-sm{margin-bottom:var(--space-sm);}.mb-md{margin-bottom:var(--space-md);}
+    .mb-lg{margin-bottom:var(--space-lg);}.mb-xl{margin-bottom:var(--space-xl);}
+    .py-xl{padding-top:var(--space-xl);padding-bottom:var(--space-xl);}
+    .pt-md{padding-top:var(--space-md);}
+    .mx-auto{margin-left:auto;margin-right:auto;}
+    .max-w-2xl{max-width:672px;}
+    .text-center{text-align:center;}
+    .w-full{width:100%;}.hidden{display:none!important;}
+    .mx-2{margin-left:8px;margin-right:8px;}
+    .font-bold{font-weight:700;}.font-semibold{font-weight:600;}
+    .text-sm{font-size:0.875rem;}
+    .p-2{padding:var(--space-sm);}.py-2{padding-top:var(--space-sm);padding-bottom:var(--space-sm);}
+    .px-4{padding-left:var(--space-md);padding-right:var(--space-md);}
+    .rounded-full{border-radius:var(--radius-full);}
+    .w-10{width:40px;}.h-10{height:40px;}
+    .bg-primary-container{background:var(--primary-container);}
+    .text-on-primary{color:var(--on-primary);}
+    @media(min-width:640px){.sm\:inline{display:inline!important;}}
+
+    /* ══════════════════════════════════════════
+       Top Nav
+       ══════════════════════════════════════════ */
+    .top-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-lg);background:var(--nav-bg);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--primary);letter-spacing:-0.03em;text-decoration:none;}
+    .brand:hover{text-decoration:none;}
+    .nav-links{display:flex;align-items:center;gap:var(--space-xs);}
+    .nav-links a{padding:var(--space-sm) var(--space-md);font-size:0.875rem;font-weight:500;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:all var(--transition-fast);text-decoration:none;}
+    .nav-links a:hover{color:var(--primary);background:var(--primary-container);text-decoration:none;}
+    .nav-links a.active{color:var(--primary);background:var(--primary-container);font-weight:600;}
+    #theme-toggle{background:none;border:none;cursor:pointer;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:background var(--transition-fast),color var(--transition-fast);display:flex;align-items:center;justify-content:center;}
+    #theme-toggle:hover{background:var(--surface-variant);color:var(--primary);}
+    #theme-toggle .material-symbols-outlined{font-size:22px;transition:transform var(--transition-med);}
+    #theme-toggle:hover .material-symbols-outlined{transform:rotate(30deg);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:var(--space-xs);padding:10px 24px;background:var(--secondary-container);color:var(--on-secondary-container);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.875rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-secondary:hover{background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;box-shadow:0 2px 8px var(--shadow);}
+    .btn-secondary:active{transform:scale(0.97);}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);padding:10px 20px;background:transparent;color:var(--primary);border:1.5px solid var(--outline-variant);border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
+    .btn-outline:hover{border-color:var(--primary);background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;}
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--on-surface);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);}
+    .mobile-menu-btn:hover{background:var(--surface-variant);}
+    @media(max-width:860px){
+      .nav-links{display:none;}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant);padding:var(--space-sm);box-shadow:0 8px 24px var(--shadow-md);}
+      .nav-links.open a{width:100%;padding:var(--space-md);border-radius:var(--radius-md);}
+      .mobile-menu-btn{display:flex;}
+    }
+
+    /* ══════════════════════════════════════════
+       Badge
+       ══════════════════════════════════════════ */
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:var(--radius-full);font-size:0.7rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
+    .badge-primary{background:var(--primary-container);color:var(--on-primary-container);}
+    .badge-secondary{background:var(--secondary-container);color:var(--on-secondary-container);}
+    .badge-success{background:var(--success-container);color:var(--success);}
+    .badge .material-symbols-outlined{font-size:14px;}
+
+    /* ══════════════════════════════════════════
+       Page Layout
+       ══════════════════════════════════════════ */
+    .page-layout{display:flex;flex:1;max-width:var(--container-max);margin:0 auto;width:100%;padding:0 var(--space-lg);}
+
+    /* Side Nav */
+    .side-nav{width:var(--side-nav-width);flex-shrink:0;padding:var(--space-lg) var(--space-md);border-right:1px solid var(--outline-variant);background:var(--side-bg);display:flex;flex-direction:column;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;transition:background var(--transition-med);}
+    .side-avatar{width:40px;height:40px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:0.85rem;}
+    .nav-item{display:flex;align-items:center;gap:var(--space-sm);padding:10px var(--space-md);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;color:var(--on-surface-variant);transition:all var(--transition-fast);text-decoration:none;margin-bottom:2px;}
+    .nav-item .material-symbols-outlined{font-size:20px;}
+    .nav-item:hover{background:var(--subject-hover);color:var(--primary);text-decoration:none;}
+    .nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:600;}
+    .side-divider{height:1px;background:var(--outline-variant);margin:var(--space-md) 0;}
+
+    /* Main Content */
+    .main-content{flex:1;padding:var(--space-xl) 0 var(--space-2xl);min-width:0;}
+    .main-content-inner{padding:0 var(--space-xl);}
+    @media(max-width:900px){.side-nav{display:none;}.main-content-inner{padding:0;}}
+
+    /* Mobile side toggle */
+    .mobile-side-toggle{display:none;margin-bottom:var(--space-lg);}
+    .mobile-side-toggle button{display:inline-flex;align-items:center;gap:var(--space-sm);padding:10px 20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.85rem;font-weight:500;color:var(--on-surface);cursor:pointer;transition:all var(--transition-fast);}
+    .mobile-side-toggle button:hover{border-color:var(--primary);color:var(--primary);}
+    .mobile-side-toggle button .material-symbols-outlined{font-size:20px;}
+    @media(max-width:900px){.mobile-side-toggle{display:block;}}
+
+    /* Side Drawer */
+    .side-drawer-overlay{display:none;position:fixed;inset:0;background:var(--shadow-md);z-index:150;opacity:0;transition:opacity var(--transition-med);}
+    .side-drawer-overlay.open{display:block;opacity:1;}
+    .side-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--side-bg);z-index:151;padding:var(--space-lg) var(--space-md);transform:translateX(-100%);transition:transform var(--transition-med);display:flex;flex-direction:column;overflow-y:auto;}
+    .side-drawer.open{transform:translateX(0);}
+    .side-drawer-close{align-self:flex-end;background:none;border:none;color:var(--on-surface-variant);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);margin-bottom:var(--space-sm);}
+    .side-drawer-close:hover{background:var(--surface-variant);}
+
+    /* ══════════════════════════════════════════
+       Subject Header
+       ══════════════════════════════════════════ */
+    .subject-header{padding-bottom:var(--space-md);border-bottom:1px solid var(--outline-variant);margin-bottom:var(--space-xl);}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--on-surface-variant);transition:color var(--transition-fast);text-decoration:none;margin-bottom:var(--space-md);}
+    .back-link:hover{color:var(--primary);text-decoration:none;}
+    .back-link .material-symbols-outlined{font-size:20px;}
+    .subject-title-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-md);}
+    .subject-badges{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);}
+    .subject-name{font-family:var(--font-display);font-size:clamp(1.4rem,3.5vw,2rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;}
+    .subject-desc{font-size:0.9rem;color:var(--on-surface-variant);margin-top:var(--space-xs);}
+    .btn-book-view{display:inline-flex;align-items:center;gap:var(--space-xs);padding:10px 28px;background:var(--primary);color:var(--on-primary);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.85rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);white-space:nowrap;}
+    .btn-book-view:hover{background:var(--primary-container);color:var(--on-primary-container);box-shadow:0 4px 16px var(--shadow);}
+
+    /* ══════════════════════════════════════════
+       Tabs
+       ══════════════════════════════════════════ */
+    .tab-bar{display:flex;gap:0;border-bottom:2px solid var(--outline-variant);margin-bottom:var(--space-lg);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    .tab-bar::-webkit-scrollbar{height:0;}
+    .tab-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;font-family:var(--font-body);font-size:0.85rem;font-weight:500;color:var(--on-surface-variant);background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all var(--transition-fast);}
+    .tab-btn .material-symbols-outlined{font-size:18px;}
+    .tab-btn:hover{color:var(--primary);background:var(--subject-hover);}
+    .tab-btn.active{color:var(--primary);font-weight:700;border-bottom-color:var(--primary);}
+    .tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:var(--radius-full);background:var(--surface-container-high);font-size:0.68rem;font-weight:700;color:var(--on-surface-variant);margin-left:4px;}
+    .tab-btn.active .tab-count{background:var(--primary-container);color:var(--on-primary-container);}
+
+    /* ══════════════════════════════════════════
+       File List
+       ══════════════════════════════════════════ */
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+    .file-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-bottom:var(--space-xl);}
+    .file-item{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md) var(--space-lg);background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);cursor:pointer;transition:all var(--transition-fast);}
+    .file-item:hover{border-color:var(--card-hover-border);transform:translateX(4px);box-shadow:0 4px 12px var(--shadow);}
+    .file-item.selected{border-color:var(--primary);box-shadow:0 0 0 2px var(--glow-primary),0 4px 16px var(--shadow);}
+    .file-icon{width:48px;height:48px;border-radius:var(--radius-md);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .file-icon .material-symbols-outlined{font-size:24px;}
+    .file-info{flex:1;min-width:0;}
+    .file-info h4{font-size:0.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .file-info p{font-size:0.75rem;color:var(--on-surface-variant);margin-top:2px;}
+    .file-arrow{color:var(--outline);transition:transform var(--transition-fast);flex-shrink:0;}
+    .file-item:hover .file-arrow{transform:translateX(2px);color:var(--primary);}
+
+    /* Empty State */
+    .empty-state{text-align:center;padding:var(--space-2xl) var(--space-lg);color:var(--on-surface-variant);}
+    .empty-state .material-symbols-outlined{font-size:56px;display:block;margin:0 auto var(--space-md);opacity:0.3;}
+    .empty-state h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--on-surface);margin-bottom:var(--space-xs);}
+    .empty-state p{font-size:0.85rem;}
+
+    /* ══════════════════════════════════════════
+       PDF Viewer
+       ══════════════════════════════════════════ */
+    .pdf-viewer{background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);overflow:hidden;}
+    .pdf-toolbar{display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--outline-variant);flex-wrap:wrap;gap:var(--space-sm);}
+    .pdf-toolbar-left,.pdf-toolbar-right{display:flex;align-items:center;gap:var(--space-sm);}
+    .pdf-toolbar-left .material-symbols-outlined{color:var(--primary);font-size:20px;}
+    .pdf-toolbar-left span.file-label{font-size:0.85rem;font-weight:600;}
+    .pdf-tool-btn{background:none;border:none;color:var(--on-surface-variant);cursor:pointer;padding:6px;border-radius:var(--radius-sm);transition:all var(--transition-fast);display:flex;align-items:center;justify-content:center;}
+    .pdf-tool-btn:hover{background:var(--surface-variant);color:var(--primary);}
+    .pdf-tool-btn .material-symbols-outlined{font-size:20px;}
+    .pdf-body{background:var(--surface-container);display:flex;align-items:center;justify-content:center;min-height:400px;padding:var(--space-xl);}
+    .pdf-footer{display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-md);border-top:1px solid var(--outline-variant);}
+    .pdf-footer .material-symbols-outlined{font-size:20px;}
+    .pdf-page-label,.pdf-zoom-label{font-size:0.75rem;color:var(--on-surface-variant);}
+
+    /* ══════════════════════════════════════════
+       Footer
+       ══════════════════════════════════════════ */
+    .footer{margin-top:auto;padding:var(--space-xl) var(--space-lg);background:var(--surface-container);border-top:1px solid var(--outline-variant);transition:background var(--transition-med);}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);}
+    .footer-links a{font-size:0.8rem;color:var(--on-surface-variant);transition:color var(--transition-fast);}
+    .footer-links a:hover{color:var(--primary);text-decoration:none;}
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    .toast-container{position:fixed;bottom:var(--space-lg);right:var(--space-lg);z-index:200;display:flex;flex-direction:column;gap:var(--space-sm);}
+    .toast{padding:var(--space-md) var(--space-lg);background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;box-shadow:0 8px 24px var(--shadow-md);animation:fadeInUp 0.3s ease both;max-width:360px;}
+
+    /* ══════════════════════════════════════════
+       Animations
+       ══════════════════════════════════════════ */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .anim{opacity:0;animation:fadeInUp 0.55s cubic-bezier(0.2,0,0,1) both;}
+    .d1{animation-delay:0.05s;}.d2{animation-delay:0.1s;}.d3{animation-delay:0.15s;}.d4{animation-delay:0.2s;}.d5{animation-delay:0.25s;}
+
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:var(--radius-full);}
+    ::-webkit-scrollbar-thumb:hover{background:var(--outline);}
+    ::selection{background:var(--primary-container);color:var(--on-primary-container);}
+  </style>
+</head>
+<body>
+
+  <!-- ─── Top Nav ─── -->
+  <nav class="top-nav">
+    <div class="flex items-center gap-md">
+      <a class="brand" href="index.html">EDU</a>
+      <span class="caption text-muted hidden sm:inline">· TU BCA Portal</span>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="semesters.html" class="active">BCA Semesters</a>
+      <a href="videos.html">Videos</a>
+      <a href="curriculum.html">Syllabus</a>
+      <a href="notices.html">Notices</a>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button id="theme-toggle" class="p-2 rounded-full" aria-label="Toggle theme">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+      <button class="btn-secondary py-2 px-4 text-sm" id="signin-btn">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- ─── Page Layout ─── -->
+  <div class="page-layout">
+
+    <!-- Side Nav (Desktop) -->
+    <aside class="side-nav" id="side-nav-desktop">
+      <div class="flex items-center gap-sm mb-lg">
+        <div class="side-avatar">TU</div>
+        <div>
+          <h3 class="heading-sm text-primary">BCA Portal</h3>
+          <p class="caption text-muted">Tribhuvan University</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-item" href="curriculum.html"><span class="material-symbols-outlined">download</span> Syllabus Downloads</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">help_outline</span> Class Inquiries</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">location_on</span> Exam Centers</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">assessment</span> Result Tracker</a>
+        <a class="nav-item" href="#"><span class="material-symbols-outlined">calendar_month</span> Academic Calendar</a>
+      </nav>
+      <div class="side-divider"></div>
+      <nav>
+        <a class="nav-item" href="notices.html"><span class="material-symbols-outlined">campaign</span> Notices</a>
+        <a class="nav-item" href="videos.html"><span class="material-symbols-outlined">play_circle</span> Video Lectures</a>
+      </nav>
+      <div class="mt-auto pt-md">
+        <button class="btn-outline w-full" id="contact-support-btn">
+          <span class="material-symbols-outlined" style="font-size:18px;">support_agent</span>
+          Contact Support
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="main-content-inner">
+
+        <!-- Mobile side toggle -->
+        <div class="mobile-side-toggle" id="mobile-side-toggle">
+          <button><span class="material-symbols-outlined">menu</span> Browse Sidebar</button>
+        </div>
+
+        <!-- Subject Header -->
+        <div class="subject-header anim d1">
+          <a href="semesters.html" class="back-link">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to Semesters
+          </a>
+          <div class="subject-title-row">
+            <div>
+              <div class="subject-badges" id="subject-badges"></div>
+              <h1 class="subject-name" id="subject-name">Introduction to Programming (C)</h1>
+              <p class="subject-desc" id="subject-desc">Lecture notes, past papers, and study materials for TU BCA</p>
+            </div>
+            <button class="btn-book-view" id="book-view-btn">
+              <span class="material-symbols-outlined" style="font-size:18px;">auto_stories</span>
+              Book View
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar anim d2" id="tab-bar">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="tab-panels">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- PDF Viewer -->
+        <div class="pdf-viewer anim d4" id="pdf-viewer">
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-left">
+              <span class="material-symbols-outlined">picture_as_pdf</span>
+              <span class="file-label" id="pdf-title">Select a file to view</span>
+            </div>
+            <div class="pdf-toolbar-right">
+              <button class="pdf-tool-btn" title="Scroll View" id="btn-scroll-view"><span class="material-symbols-outlined">view_agenda</span></button>
+              <button class="pdf-tool-btn" title="Book View" id="btn-book-view"><span class="material-symbols-outlined">auto_stories</span></button>
+              <button class="pdf-tool-btn" title="Download" id="btn-download"><span class="material-symbols-outlined">download</span></button>
+            </div>
+          </div>
+          <div class="pdf-body" id="pdf-body">
+            <div class="empty-state">
+              <span class="material-symbols-outlined">picture_as_pdf</span>
+              <h3>PDF Viewer</h3>
+              <p>Select a file from the list above to preview it here.</p>
+            </div>
+          </div>
+          <div class="pdf-footer">
+            <div class="flex items-center gap-sm">
+              <button class="pdf-tool-btn" id="btn-prev-page"><span class="material-symbols-outlined">chevron_left</span></button>
+              <span class="pdf-page-label" id="pdf-page-label">Page 1 of 1</span>
+              <button class="pdf-tool-btn" id="btn-next-page"><span class="material-symbols-outlined">chevron_right</span></button>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button class="pdf-tool-btn" id="btn-zoom-out"><span class="material-symbols-outlined">zoom_out</span></button>
+              <span class="pdf-zoom-label" id="pdf-zoom-label">100%</span>
+              <button class="pdf-tool-btn" id="btn-zoom-in"><span class="material-symbols-outlined">zoom_in</span></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Side Drawer -->
+  <div class="side-drawer-overlay" id="side-drawer-overlay"></div>
+  <div class="side-drawer" id="side-drawer">
+    <button class="side-drawer-close" id="side-drawer-close" aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+    <div class="flex items-center gap-sm mb-lg">
+      <div class="side-avatar">TU</div>
+      <div><h3 class="heading-sm text-primary">BCA Portal</h3><p class="caption text-muted">Tribhuvan University</p></div>
+    </div>
+    <nav>
+      <a class="nav-item" href="curriculum.html"><span class="material-symbols-outlined">download</span> Syllabus Downloads</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">help_outline</span> Class Inquiries</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">location_on</span> Exam Centers</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">assessment</span> Result Tracker</a>
+      <a class="nav-item" href="#"><span class="material-symbols-outlined">calendar_month</span> Academic Calendar</a>
+      <div class="side-divider"></div>
+      <a class="nav-item" href="notices.html"><span class="material-symbols-outlined">campaign</span> Notices</a>
+      <a class="nav-item" href="videos.html"><span class="material-symbols-outlined">play_circle</span> Video Lectures</a>
+    </nav>
+    <div class="mt-auto pt-md">
+      <button class="btn-outline w-full"><span class="material-symbols-outlined" style="font-size:18px;">support_agent</span> Contact Support</button>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="container text-center">
+      <span class="heading-sm text-primary-fixed">EDU</span>
+      <div class="footer-links mt-md">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">FAQ</a><a href="#">About TU</a><a href="#">Sitemap</a>
+      </div>
+      <p class="caption text-muted mt-md">
+        <span class="text-primary-fixed font-semibold">MINDS OF INTELLECTS</span><span class="mx-2">·</span>TU BCA Student Portal<span class="mx-2">·</span>© 2026 All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ══════════════════════════════════════════
+       Subject Data (driven by URL params)
+       ══════════════════════════════════════════ */
+    const SUBJECTS_DB = {
+      'csc103': {
+        code: 'CSC 103', name: 'Introduction to Programming (C)', credits: 3,
+        desc: 'Lecture notes, past papers, and study materials for TU BCA',
+        tabs: {
+          notes: {
+            icon: 'menu_book', label: 'Notes',
+            files: [
+              { title: 'Chapter 1 — Introduction to C & Program Structure', date: 'Jun 02, 2026', size: '2.4 MB' },
+              { title: 'Chapter 2 — Data Types, Variables & Constants', date: 'Jun 02, 2026', size: '1.8 MB' },
+              { title: 'Chapter 3 — Operators & Expressions', date: 'Jun 03, 2026', size: '2.1 MB' },
+              { title: 'Chapter 4 — Control Structures (if, switch, loops)', date: 'Jun 05, 2026', size: '3.0 MB' },
+              { title: 'Chapter 5 — Arrays (1D & 2D)', date: 'Jun 07, 2026', size: '2.6 MB' },
+              { title: 'Chapter 6 — Functions & Recursion', date: 'Jun 09, 2026', size: '2.9 MB' },
+              { title: 'Chapter 7 — Pointers', date: 'Jun 11, 2026', size: '3.2 MB' },
+              { title: 'Chapter 8 — Strings & String Functions', date: 'Jun 13, 2026', size: '1.9 MB' },
+              { title: 'Chapter 9 — Structures & Unions', date: 'Jun 15, 2026', size: '2.3 MB' },
+              { title: 'Chapter 10 — File Handling in C', date: 'Jun 17, 2026', size: '2.0 MB' },
+            ]
+          },
+          'question-papers': {
+            icon: 'assignment', label: 'Question Papers',
+            files: [
+              { title: 'BCA 1st Sem Exam — 2080 BS', date: 'Mar 15, 2024', size: '1.1 MB' },
+              { title: 'BCA 1st Sem Exam — 2079 BS', date: 'Mar 20, 2023', size: '980 KB' },
+              { title: 'BCA 1st Sem Exam — 2078 BS', date: 'Apr 02, 2022', size: '1.0 MB' },
+              { title: 'BCA 1st Sem Exam — 2077 BS', date: 'Mar 18, 2021', size: '920 KB' },
+            ]
+          },
+          'lab-reports': {
+            icon: 'science', label: 'Lab Reports',
+            files: [
+              { title: 'Lab 1 — Setting Up C Environment & Hello World', date: 'Jun 01, 2026', size: '540 KB' },
+              { title: 'Lab 2 — Arithmetic Operations & Simple Programs', date: 'Jun 08, 2026', size: '620 KB' },
+              { title: 'Lab 3 — Loop Patterns (Triangle, Number Series)', date: 'Jun 15, 2026', size: '780 KB' },
+              { title: 'Lab 4 — Array Manipulation Programs', date: 'Jun 22, 2026', size: '710 KB' },
+              { title: 'Lab 5 — Function-based Programs', date: 'Jun 29, 2026', size: '690 KB' },
+              { title: 'Lab 6 — Pointer Programs & Memory Operations', date: 'Jul 06, 2026', size: '820 KB' },
+              { title: 'Lab 7 — Structure & File Handling Programs', date: 'Jul 13, 2026', size: '750 KB' },
+            ]
+          },
+          assignments: {
+            icon: 'edit_note', label: 'Assignments',
+            files: [
+              { title: 'Assignment 1 — Number Systems & Conversions', date: 'Jun 01, 2026', size: '480 KB' },
+              { title: 'Assignment 2 — Control Flow Problem Set', date: 'Jun 15, 2026', size: '560 KB' },
+              { title: 'Assignment 3 — Array & Function Exercises', date: 'Jul 01, 2026', size: '620 KB' },
+            ]
+          }
+        }
+      },
+      'mth101': {
+        code: 'MTH 101', name: 'Mathematics I', credits: 3,
+        desc: 'Algebra, trigonometry, coordinate geometry & calculus notes',
+        tabs: {
+          notes: {
+            icon: 'menu_book', label: 'Notes',
+            files: [
+              { title: 'Unit 1 — Set Theory & Relations', date: 'May 20, 2026', size: '2.8 MB' },
+              { title: 'Unit 2 — Functions & Their Graphs', date: 'May 22, 2026', size: '3.1 MB' },
+              { title: 'Unit 3 — Trigonometric Functions & Identities', date: 'May 25, 2026', size: '2.5 MB' },
+              { title: 'Unit 4 — Matrices & Determinants', date: 'May 28, 2026', size: '3.4 MB' },
+              { title: 'Unit 5 — Limits & Continuity', date: 'Jun 01, 2026', size: '2.9 MB' },
+              { title: 'Unit 6 — Differentiation', date: 'Jun 04, 2026', size: '3.6 MB' },
+              { title: 'Unit 7 — Applications of Derivatives', date: 'Jun 07, 2026', size: '3.0 MB' },
+              { title: 'Unit 8 — Integration', date: 'Jun 10, 2026', size: '3.3 MB' },
+            ]
+          },
+          'question-papers': {
+            icon: 'assignment', label: 'Question Papers',
+            files: [
+              { title: 'BCA 1st Sem Exam — 2080 BS', date: 'Mar 15, 2024', size: '1.2 MB' },
+              { title: 'BCA 1st Sem Exam — 2079 BS', date: 'Mar 20, 2023', size: '1.0 MB' },
+              { title: 'BCA 1st Sem Exam — 2078 BS', date: 'Apr 02, 2022', size: '1.1 MB' },
+            ]
+          },
+          'lab-reports': { icon: 'science', label: 'Lab Reports', files: [] },
+          assignments: {
+            icon: 'edit_note', label: 'Assignments',
+            files: [
+              { title: 'Assignment 1 — Sets, Relations & Functions', date: 'May 20, 2026', size: '520 KB' },
+              { title: 'Assignment 2 — Matrix Problems', date: 'Jun 01, 2026', size: '480 KB' },
+            ]
+          }
+        }
+      },
+      'csc105': {
+        code: 'CSC 105', name: 'Data Structures and Algorithms', credits: 3,
+        desc: 'Arrays, linked lists, trees, sorting & searching algorithms',
+        tabs: {
+          notes: {
+            icon: 'menu_book', label: 'Notes',
+            files: [
+              { title: 'Unit 1 — Introduction to Data Structures', date: 'Jul 01, 2026', size: '2.2 MB' },
+              { title: 'Unit 2 — Arrays & Array Operations', date: 'Jul 03, 2026', size: '2.8 MB' },
+              { title: 'Unit 3 — Stacks and Queues', date: 'Jul 06, 2026', size: '3.1 MB' },
+              { title: 'Unit 4 — Linked Lists (Singly, Doubly, Circular)', date: 'Jul 09, 2026', size: '3.5 MB' },
+              { title: 'Unit 5 — Trees (BST, AVL, Heap)', date: 'Jul 12, 2026', size: '4.0 MB' },
+              { title: 'Unit 6 — Graphs & Traversals', date: 'Jul 15, 2026', size: '3.8 MB' },
+              { title: 'Unit 7 — Sorting Algorithms', date: 'Jul 18, 2026', size: '3.2 MB' },
+              { title: 'Unit 8 — Searching & Hashing', date: 'Jul 21, 2026', size: '2.7 MB' },
+            ]
+          },
+          'question-papers': {
+            icon: 'assignment', label: 'Question Papers',
+            files: [
+              { title: 'BCA 2nd Sem Exam — 2080 BS', date: 'Mar 15, 2024', size: '1.3 MB' },
+              { title: 'BCA 2nd Sem Exam — 2079 BS', date: 'Mar 20, 2023', size: '1.1 MB' },
+            ]
+          },
+          'lab-reports': {
+            icon: 'science', label: 'Lab Reports',
+            files: [
+              { title: 'Lab 1 — Array Implementation Programs', date: 'Jul 01, 2026', size: '620 KB' },
+              { title: 'Lab 2 — Stack & Queue Implementation', date: 'Jul 08, 2026', size: '710 KB' },
+              { title: 'Lab 3 — Linked List Operations', date: 'Jul 15, 2026', size: '780 KB' },
+              { title: 'Lab 4 — Binary Tree Traversals', date: 'Jul 22, 2026', size: '690 KB' },
+              { title: 'Lab 5 — Sorting Algorithm Comparison', date: 'Jul 29, 2026', size: '840 KB' },
+            ]
+          },
+          assignments: {
+            icon: 'edit_note', label: 'Assignments',
+            files: [
+              { title: 'Assignment 1 — Stack & Queue Problems', date: 'Jul 05, 2026', size: '540 KB' },
+            ]
+          }
+        }
+      }
+    };
+
+    /* ── Get subject from URL or default ── */
+    const params = new URLSearchParams(window.location.search);
+    const subjectKey = (params.get('s') || 'csc103').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const subject = SUBJECTS_DB[subjectKey] || SUBJECTS_DB['csc103'];
+
+    /* ══════════════════════════════════════════
+       Render Subject Header
+       ══════════════════════════════════════════ */
+    document.getElementById('subject-name').textContent = subject.name;
+    document.getElementById('subject-desc').textContent = subject.desc;
+    document.title = `${subject.name} — MINDS OF INTELLECTS`;
+
+    const badgesEl = document.getElementById('subject-badges');
+    badgesEl.innerHTML = `
+      <span class="badge badge-primary">${subject.code}</span>
+      <span class="badge badge-secondary">${subject.credits} Credits</span>
+    `;
+    // Add resource availability badges
+    Object.entries(subject.tabs).forEach(([key, tab]) => {
+      if (tab.files.length > 0) {
+        const colors = { notes: 'badge-success', 'question-papers': 'badge-primary', 'lab-reports': 'badge-secondary', assignments: 'badge-primary' };
+        badgesEl.innerHTML += `<span class="badge ${colors[key] || 'badge-primary'}">${tab.label}</span>`;
+      }
+    });
+
+    /* ══════════════════════════════════════════
+       Render Tabs & Panels
+       ══════════════════════════════════════════ */
+    const tabBar = document.getElementById('tab-bar');
+    const tabPanels = document.getElementById('tab-panels');
+    let firstTabKey = null;
+
+    Object.entries(subject.tabs).forEach(([key, tab], i) => {
+      if (!firstTabKey) firstTabKey = key;
+
+      // Tab button
+      const btn = document.createElement('button');
+      btn.className = `tab-btn${i === 0 ? ' active' : ''}`;
+      btn.dataset.tab = key;
+      btn.innerHTML = `
+        <span class="material-symbols-outlined">${tab.icon}</span>
+        ${tab.label}
+        <span class="tab-count">${tab.files.length}</span>
+      `;
+      tabBar.appendChild(btn);
+
+      // Tab panel
+      const panel = document.createElement('div');
+      panel.className = `tab-panel${i === 0 ? ' active' : ''}`;
+      panel.dataset.tab = key;
+
+      if (tab.files.length === 0) {
+        panel.innerHTML = `
+          <div class="empty-state">
+            <span class="material-symbols-outlined">${tab.icon}</span>
+            <h3>No files yet</h3>
+            <p>No ${tab.label.toLowerCase()} uploaded for this subject yet.</p>
+          </div>
+        `;
+      } else {
+        const list = document.createElement('div');
+        list.className = 'file-list';
+        tab.files.forEach((file, fi) => {
+          const item = document.createElement('div');
+          item.className = 'file-item';
+          item.dataset.title = file.title;
+          item.dataset.size = file.size;
+          item.style.animation = `fadeInUp 0.4s ${fi * 0.05}s cubic-bezier(0.2,0,0,1) both`;
+          item.innerHTML = `
+            <div class="file-icon">
+              <span class="material-symbols-outlined">picture_as_pdf</span>
+            </div>
+            <div class="file-info">
+              <h4>${file.title}</h4>
+              <p>Uploaded: ${file.date} · ${file.size}</p>
+            </div>
+            <span class="material-symbols-outlined file-arrow">arrow_forward</span>
+          `;
+          item.addEventListener('click', () => selectFile(item, file));
+          list.appendChild(item);
+        });
+        panel.appendChild(list);
+      }
+      tabPanels.appendChild(panel);
+    });
+
+    /* ══════════════════════════════════════════
+       Tab Switching
+       ══════════════════════════════════════════ */
+    tabBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      tabPanels.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.dataset.tab === btn.dataset.tab);
+      });
+      // Deselect files when switching tabs
+      document.querySelectorAll('.file-item.selected').forEach(f => f.classList.remove('selected'));
+    });
+
+    /* ══════════════════════════════════════════
+       File Selection → PDF Viewer
+       ══════════════════════════════════════════ */
+    let currentZoom = 100;
+    let currentPage = 1;
+
+    function selectFile(itemEl, file) {
+      // Deselect all
+      document.querySelectorAll('.file-item.selected').forEach(f => f.classList.remove('selected'));
+      itemEl.classList.add('selected');
+
+      // Update PDF viewer
+      document.getElementById('pdf-title').textContent = file.title;
+      document.getElementById('pdf-body').innerHTML = `
+        <div class="empty-state" style="opacity:0.7;">
+          <span class="material-symbols-outlined">picture_as_pdf</span>
+          <h3>${file.title}</h3>
+          <p>PDF preview would load here · ${file.size}</p>
+          <button class="btn-secondary mt-md" onclick="showToast('Download starting for: ${file.title.replace(/'/g, "\\'")}')">
+            <span class="material-symbols-outlined" style="font-size:18px;">download</span>
+            Download PDF
+          </button>
+        </div>
+      `;
+      currentPage = 1;
+      currentZoom = 100;
+      updatePdfControls();
+
+      // Scroll to viewer on mobile
+      if (window.innerWidth < 900) {
+        setTimeout(() => {
+          document.getElementById('pdf-viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      }
+    }
+
+    function updatePdfControls() {
+      document.getElementById('pdf-page-label').textContent = `Page ${currentPage} of 1`;
+      document.getElementById('pdf-zoom-label').textContent = `${currentZoom}%`;
+    }
+
+    /* PDF toolbar buttons */
+    document.getElementById('btn-scroll-view').addEventListener('click', () => showToast('Switched to Scroll View'));
+    document.getElementById('btn-book-view').addEventListener('click', () => showToast('Switched to Book View'));
+    document.getElementById('btn-download').addEventListener('click', () => {
+      const selected = document.querySelector('.file-item.selected');
+      showToast(selected ? `Downloading: ${selected.dataset.title}` : 'Select a file first to download');
+    });
+    document.getElementById('book-view-btn').addEventListener('click', () => showToast('Book View mode coming soon'));
+
+    document.getElementById('btn-prev-page').addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; updatePdfControls(); }
+    });
+    document.getElementById('btn-next-page').addEventListener('click', () => { currentPage++; updatePdfControls(); });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      if (currentZoom > 50) { currentZoom -= 25; updatePdfControls(); }
+    });
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      if (currentZoom < 200) { currentZoom += 25; updatePdfControls(); }
+    });
+
+    /* ══════════════════════════════════════════
+       Theme Toggle (consistent localStorage key)
+       ══════════════════════════════════════════ */
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeBtn.querySelector('.material-symbols-outlined');
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      localStorage.setItem('moi-theme', theme);
+    }
+    const savedTheme = localStorage.getItem('moi-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ══════════════════════════════════════════
+       Mobile Top Menu
+       ══════════════════════════════════════════ */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    mobileBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      mobileBtn.querySelector('.material-symbols-outlined').textContent = navLinks.classList.contains('open') ? 'close' : 'menu';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileBtn.querySelector('.material-symbols-outlined').textContent = 'menu';
+      });
+    });
+
+    /* ══════════════════════════════════════════
+       Mobile Side Drawer
+       ══════════════════════════════════════════ */
+    const drawerOverlay = document.getElementById('side-drawer-overlay');
+    const drawer = document.getElementById('side-drawer');
+    function openDrawer() { drawerOverlay.classList.add('open'); drawer.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeDrawer() { drawerOverlay.classList.remove('open'); drawer.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('mobile-side-toggle').querySelector('button').addEventListener('click', openDrawer);
+    document.getElementById('side-drawer-close').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('.nav-item').forEach(a => {
+      a.addEventListener('click', () => {
+        if (a.getAttribute('href') === '#') { closeDrawer(); showToast('This section is coming soon'); }
+        else closeDrawer();
+      });
+    });
+    document.getElementById('side-nav-desktop').querySelectorAll('.nav-item').forEach(a => {
+      a.addEventListener('click', (e) => {
+        if (a.getAttribute('href') === '#') { e.preventDefault(); showToast('This section is coming soon'); }
+      });
+    });
+
+    /* ══════════════════════════════════════════
+       Buttons
+       ══════════════════════════════════════════ */
+    document.getElementById('signin-btn').addEventListener('click', () => showToast('Sign-in feature coming soon. Stay tuned!'));
+    document.getElementById('contact-support-btn').addEventListener('click', () => showToast('Support channel opening soon. Contact: support@moi.edu.np'));
+
+    /* ══════════════════════════════════════════
+       Toast
+       ══════════════════════════════════════════ */
+    const toastContainer = document.getElementById('toast-container');
+    function showToast(message, duration = 3500) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0'; toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+  </script>
+</body>
+</html>
