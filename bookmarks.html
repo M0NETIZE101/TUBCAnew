@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDU – Bookmarks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* quick additional style for empty state */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .empty-state i {
+      font-size: 4rem;
+      color: #6366f1;
+      margin-bottom: 1rem;
+    }
+    .empty-state h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .empty-state p {
+      color: var(--text-secondary);
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="brand" onclick="location.href='index.html'">
+        <img src="https://tubca.pages.dev/images/Logo.png" alt="EDU Logo" class="nav-logo" />
+        <span class="brand-name">EDU</span>
+      </div>
+      <div class="nav-actions">
+        <button onclick="toggleTheme()" class="theme-btn">
+          <i id="theme-icon" class="bi bi-moon-fill"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="app-container" style="padding-top: 2rem;">
+    <div class="card empty-state">
+      <i class="bi bi-bookmark-heart"></i>
+      <h2>Your Bookmarks</h2>
+      <p>Save your favorite subjects, units, or PDFs for quick access. <br /> <span style="font-size: 0.9rem; opacity: 0.7;">Coming soon – bookmark sync across devices.</span></p>
+      <a href="index.html" class="back-btn" style="margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="bi bi-arrow-left"></i> Back to Home
+      </a>
+    </div>
+    <!-- You can later replace this with a dynamic list of bookmarks stored in localStorage -->
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-door"></i> Home</a>
+    <a href="index.html" class="nav-item"><i class="bi bi-book"></i> Subjects</a>
+    <a href="lectures.html" class="nav-item"><i class="bi bi-play-circle"></i> Lectures</a>
+    <a href="bookmarks.html" class="nav-item active"><i class="bi bi-bookmark"></i> Bookmarks</a>
+    <a href="profile.html" class="nav-item"><i class="bi bi-person"></i> Profile</a>
+  </nav>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.className = html.classList.contains('dark') ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+      localStorage.setItem('bca-theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+    (function loadTheme() {
+      const saved = localStorage.getItem('bca-theme');
+      const icon = document.getElementById('theme-icon');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        icon.className = 'bi bi-sun-fill';
+      } else {
+        icon.className = 'bi bi-moon-fill';
+      }
+    })();
+  </script>
+</body>
+</html>

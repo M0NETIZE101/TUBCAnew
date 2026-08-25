@@ -1,620 +1,109 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Home — MINDS OF INTELLECTS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <style>
-    /* ══════════════════════════════════════════
-       Design Token System (#0052A5 / #FF7A00)
-       ══════════════════════════════════════════ */
-    :root {
-      --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
-      --radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:28px;--radius-full:9999px;
-      --transition-fast:150ms cubic-bezier(0.2,0,0,1);
-      --transition-med:300ms cubic-bezier(0.2,0,0,1);
-      --transition-slow:500ms cubic-bezier(0.2,0,0,1);
-      --font-display:'Hanken Grotesk',sans-serif;
-      --font-body:'Inter',sans-serif;
-      --container-max:1120px;
-    }
-    [data-theme="light"] {
-      --primary:#0052A5;--primary-container:#D6E3FF;--on-primary:#FFFFFF;--on-primary-container:#001B3D;
-      --secondary:#FF7A00;--secondary-container:#FFDEB8;--on-secondary:#FFFFFF;--on-secondary-container:#5A2C00;
-      --surface:#F8F9FF;--surface-dim:#D7D9E0;--surface-container-lowest:#FFFFFF;
-      --surface-container-low:#F1F3FA;--surface-container:#EBEDF4;--surface-container-high:#E5E7EE;
-      --surface-variant:#DFE2EB;--on-surface:#1A1C20;--on-surface-variant:#43474E;
-      --outline:#73777F;--outline-variant:#C3C6CF;
-      --error:#BA1A1A;--error-container:#FFDAD6;
-      --success:#006D3B;--success-container:#95F7B7;
-      --warning:#7C5800;--warning-container:#FFDEA6;
-      --inverse-surface:#2F3033;--inverse-on-surface:#F0F0F7;
-      --primary-fixed:#D6E3FF;--primary-fixed-dim:#AAC4FF;
-      --secondary-fixed:#FFDEB8;--secondary-fixed-dim:#FFB870;
-      --scrim:rgba(0,0,0,0.32);--shadow:rgba(0,0,0,0.08);--shadow-md:rgba(0,0,0,0.12);
-      --glow-primary:rgba(0,82,165,0.14);--nav-bg:rgba(248,249,255,0.82);
-      --card-hover-border:rgba(0,82,165,0.35);--subject-hover:rgba(0,82,165,0.05);
-      --chip-bg:var(--surface-variant);
-    }
-    [data-theme="dark"] {
-      --primary:#A4C9FF;--primary-container:#004180;--on-primary:#003258;--on-primary-container:#D6E3FF;
-      --secondary:#FFB870;--secondary-container:#824200;--on-secondary:#5A2C00;--on-secondary-container:#FFDEB8;
-      --surface:#111318;--surface-dim:#111318;--surface-container-lowest:#0C0E13;
-      --surface-container-low:#191C20;--surface-container:#1D2024;--surface-container-high:#272A2F;
-      --surface-variant:#43474E;--on-surface:#E2E2E9;--on-surface-variant:#C3C6CF;
-      --outline:#8D9199;--outline-variant:#43474E;
-      --error:#FFB4AB;--error-container:#93000A;
-      --success:#7DDB9E;--success-container:#005229;
-      --warning:#FFD06A;--warning-container:#5C4200;
-      --inverse-surface:#E2E2E9;--inverse-on-surface:#2F3033;
-      --primary-fixed:#004180;--primary-fixed-dim:#003258;
-      --secondary-fixed:#824200;--secondary-fixed-dim:#5A2C00;
-      --scrim:rgba(0,0,0,0.6);--shadow:rgba(0,0,0,0.3);--shadow-md:rgba(0,0,0,0.45);
-      --glow-primary:rgba(164,201,255,0.12);--nav-bg:rgba(17,19,24,0.85);
-      --card-hover-border:rgba(164,201,255,0.3);--subject-hover:rgba(164,201,255,0.06);
-      --chip-bg:var(--surface-container-high);
-    }
-
-    /* ══════════════════════════════════════════
-       Reset & Base
-       ══════════════════════════════════════════ */
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
-    body{font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--on-surface);background:var(--surface);min-height:100vh;display:flex;flex-direction:column;transition:background var(--transition-med),color var(--transition-med);}
-    a{color:var(--primary);text-decoration:none;transition:color var(--transition-fast);}
-    a:hover{text-decoration:underline;}
-    .container{max-width:1120px;margin:0 auto;padding:0 var(--space-lg);}
-
-    .heading-display{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;}
-    .heading-lg{font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-0.02em;}
-    .heading-sm{font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
-    .body-lg{font-size:1.05rem;line-height:1.7;}
-    .body-sm{font-size:0.82rem;}
-    .caption{font-size:0.72rem;letter-spacing:0.02em;}
-    .text-muted{color:var(--on-surface-variant);}
-    .text-primary-fixed{color:var(--primary);}
-
-    .flex{display:flex;}.items-center{align-items:center;}.gap-sm{gap:var(--space-sm);}.gap-md{gap:var(--space-md);}
-    .mt-sm{margin-top:var(--space-sm);}.mt-md{margin-top:var(--space-md);}.mt-lg{margin-top:var(--space-lg);}.mt-xl{margin-top:var(--space-xl);}
-    .mb-sm{margin-bottom:var(--space-sm);}.mb-md{margin-bottom:var(--space-md);}.mb-lg{margin-bottom:var(--space-lg);}.mb-xl{margin-bottom:var(--space-xl);}
-    .py-xl{padding-top:var(--space-xl);padding-bottom:var(--space-xl);}
-    .mx-auto{margin-left:auto;margin-right:auto;}
-    .max-w-2xl{max-width:672px;}
-    .text-center{text-align:center;}
-    .hidden{display:none!important;}
-    .mx-2{margin-left:8px;margin-right:8px;}
-    .font-semibold{font-weight:600;}
-    .text-sm{font-size:0.875rem;}
-    .p-2{padding:var(--space-sm);}.py-2{padding-top:var(--space-sm);padding-bottom:var(--space-sm);}
-    .px-4{padding-left:var(--space-md);padding-right:var(--space-md);}
-    .rounded-full{border-radius:var(--radius-full);}
-    @media(min-width:640px){.sm\:inline{display:inline!important;}}
-
-    /* ══════════════════════════════════════════
-       Top Nav
-       ══════════════════════════════════════════ */
-    .top-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--space-lg);background:var(--nav-bg);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--outline-variant);transition:background var(--transition-med);}
-    .brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--primary);letter-spacing:-0.03em;text-decoration:none;}
-    .brand:hover{text-decoration:none;}
-    .nav-links{display:flex;align-items:center;gap:var(--space-xs);}
-    .nav-links a{padding:var(--space-sm) var(--space-md);font-size:0.875rem;font-weight:500;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:all var(--transition-fast);text-decoration:none;}
-    .nav-links a:hover{color:var(--primary);background:var(--primary-container);text-decoration:none;}
-    .nav-links a.active{color:var(--primary);background:var(--primary-container);font-weight:600;}
-    #theme-toggle{background:none;border:none;cursor:pointer;color:var(--on-surface-variant);border-radius:var(--radius-full);transition:background var(--transition-fast),color var(--transition-fast);display:flex;align-items:center;justify-content:center;}
-    #theme-toggle:hover{background:var(--surface-variant);color:var(--primary);}
-    #theme-toggle .material-symbols-outlined{font-size:22px;transition:transform var(--transition-med);}
-    #theme-toggle:hover .material-symbols-outlined{transform:rotate(30deg);}
-    .btn-secondary{display:inline-flex;align-items:center;gap:var(--space-xs);padding:10px 24px;background:var(--secondary-container);color:var(--on-secondary-container);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-size:0.875rem;font-weight:600;cursor:pointer;transition:all var(--transition-fast);text-decoration:none;}
-    .btn-secondary:hover{background:var(--primary-container);color:var(--on-primary-container);text-decoration:none;box-shadow:0 2px 8px var(--shadow);}
-    .btn-secondary:active{transform:scale(0.97);}
-    .mobile-menu-btn{display:none;background:none;border:none;color:var(--on-surface);cursor:pointer;padding:var(--space-sm);border-radius:var(--radius-full);}
-    .mobile-menu-btn:hover{background:var(--surface-variant);}
-    @media(max-width:860px){
-      .nav-links{display:none;}
-      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant);padding:var(--space-sm);box-shadow:0 8px 24px var(--shadow-md);}
-      .nav-links.open a{width:100%;padding:var(--space-md);border-radius:var(--radius-md);}
-      .mobile-menu-btn{display:flex;}
-    }
-
-    /* ══════════════════════════════════════════
-       Badge
-       ══════════════════════════════════════════ */
-    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:var(--radius-full);font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
-    .badge-primary{background:var(--primary-container);color:var(--on-primary-container);}
-    .badge .material-symbols-outlined{font-size:15px;}
-
-    /* ══════════════════════════════════════════
-       Hero
-       ══════════════════════════════════════════ */
-    .hero-section{padding:var(--space-xl) 0;text-align:center;}
-    .search-wrap{max-width:600px;margin:var(--space-md) auto 0;position:relative;z-index:60;}
-    .search-wrap input{width:100%;padding:16px 120px 16px 52px;border-radius:var(--radius-full);border:2px solid var(--outline-variant);background:var(--surface-container-lowest);font-size:16px;font-family:var(--font-body);color:var(--on-surface);outline:none;transition:border-color var(--transition-fast),box-shadow var(--transition-fast);}
-    .search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--glow-primary);}
-    .search-wrap input::placeholder{color:var(--outline);}
-    .search-wrap .icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--outline);font-size:22px;}
-    .search-wrap button{position:absolute;right:5px;top:5px;bottom:5px;padding:0 28px;background:var(--primary);color:var(--on-primary);border:none;border-radius:var(--radius-full);font-family:var(--font-body);font-weight:600;font-size:0.875rem;cursor:pointer;transition:all var(--transition-fast);}
-    .search-wrap button:hover{background:var(--primary-container);color:var(--on-primary-container);box-shadow:0 2px 12px var(--shadow);}
-    .search-wrap button:active{transform:scale(0.96);}
-
-    /* ── Search Results Dropdown ── */
-    .search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);box-shadow:0 16px 48px var(--shadow-md),0 0 0 1px var(--outline-variant);max-height:420px;overflow-y:auto;z-index:9999;text-align:left;animation:searchDropIn 0.2s ease both;}
-    @keyframes searchDropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
-    .search-results:empty{display:none;}
-    .search-result-item{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md) var(--space-lg);transition:background var(--transition-fast);cursor:pointer;text-decoration:none;color:var(--on-surface);}
-    .search-result-item:hover{background:var(--surface-container-high);text-decoration:none;}
-    .search-result-item+.search-result-item{border-top:1px solid var(--outline-variant);}
-    .sr-icon{width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .sr-icon .material-symbols-outlined{font-size:20px;}
-    .sr-text h4{font-size:0.9rem;font-weight:600;}
-    .sr-text p{font-size:0.78rem;color:var(--on-surface-variant);}
-    .search-results .sr-empty{padding:var(--space-lg);text-align:center;color:var(--on-surface-variant);font-size:0.875rem;}
-    .search-results .sr-empty .material-symbols-outlined{font-size:36px;display:block;margin:0 auto var(--space-sm);opacity:0.4;}
-
-    /* ══════════════════════════════════════════
-       Stats
-       ══════════════════════════════════════════ */
-    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-md);margin-top:var(--space-xl);}
-    .stat-card{text-align:center;padding:var(--space-lg) var(--space-md);background:var(--surface-container-lowest);border-radius:var(--radius-lg);border:1px solid var(--outline-variant);transition:all var(--transition-med);position:relative;overflow:hidden;}
-    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--transition-slow);}
-    .stat-card:hover::before{transform:scaleX(1);}
-    .stat-card:hover{border-color:var(--card-hover-border);box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px);}
-    .stat-icon{width:48px;height:48px;border-radius:var(--radius-md);background:var(--primary-container);color:var(--on-primary-container);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);}
-    .stat-icon .material-symbols-outlined{font-size:24px;}
-    .stat-number{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--primary);line-height:1;}
-    .stat-label{font-size:0.8rem;color:var(--on-surface-variant);margin-top:var(--space-xs);font-weight:500;}
-    @media(max-width:768px){.stats-grid{grid-template-columns:1fr 1fr;}}
-    @media(max-width:400px){.stats-grid{grid-template-columns:1fr;}}
-
-    /* ══════════════════════════════════════════
-       Notices
-       ══════════════════════════════════════════ */
-    .notice-list{display:flex;flex-direction:column;gap:var(--space-sm);}
-    .notice-item{display:flex;align-items:flex-start;gap:var(--space-md);padding:var(--space-md) var(--space-lg);background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);transition:all var(--transition-fast);cursor:pointer;}
-    .notice-item:hover{border-color:var(--card-hover-border);box-shadow:0 4px 16px var(--shadow);}
-    .notice-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:6px;}
-    .notice-dot.urgent{background:var(--error);}
-    .notice-dot.info{background:var(--primary);}
-    .notice-dot.success{background:var(--success);}
-    .notice-dot.warning{background:var(--warning);}
-    .notice-content{flex:1;min-width:0;}
-    .notice-content h4{font-size:0.95rem;font-weight:600;margin-bottom:2px;line-height:1.4;}
-    .notice-content p{font-size:0.8rem;color:var(--on-surface-variant);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-    .notice-meta{display:flex;align-items:center;gap:var(--space-sm);margin-top:var(--space-sm);font-size:0.72rem;color:var(--outline);}
-    .notice-tag{padding:2px 10px;border-radius:var(--radius-full);font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;}
-    .notice-tag.exam{background:var(--error-container);color:var(--error);}
-    .notice-tag.admission{background:var(--primary-container);color:var(--on-primary-container);}
-    .notice-tag.result{background:var(--success-container);color:var(--success);}
-    .notice-tag.general{background:var(--surface-variant);color:var(--on-surface-variant);}
-
-    /* ══════════════════════════════════════════
-       Quick Access Cards
-       ══════════════════════════════════════════ */
-    .featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);}
-    .card{display:block;padding:var(--space-xl) var(--space-lg);background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);transition:all var(--transition-med);text-decoration:none;color:var(--on-surface);}
-    .card:hover{border-color:var(--card-hover-border);box-shadow:0 12px 32px var(--shadow-md);transform:translateY(-4px);text-decoration:none;}
-    .card .material-symbols-outlined{transition:transform var(--transition-med);}
-    .card:hover .material-symbols-outlined{transform:scale(1.12);}
-    @media(max-width:768px){.featured-grid{grid-template-columns:1fr;}}
-
-    /* ══════════════════════════════════════════
-       Footer
-       ══════════════════════════════════════════ */
-    .footer{margin-top:var(--space-2xl);padding:var(--space-xl) var(--space-lg);background:var(--surface-container);border-top:1px solid var(--outline-variant);transition:background var(--transition-med);}
-    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);}
-    .footer-links a{font-size:0.8rem;color:var(--on-surface-variant);transition:color var(--transition-fast);}
-    .footer-links a:hover{color:var(--primary);text-decoration:none;}
-
-    /* ══════════════════════════════════════════
-       Toast
-       ══════════════════════════════════════════ */
-    .toast-container{position:fixed;bottom:var(--space-lg);right:var(--space-lg);z-index:200;display:flex;flex-direction:column;gap:var(--space-sm);}
-    .toast{padding:var(--space-md) var(--space-lg);background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:var(--radius-md);font-size:0.85rem;font-weight:500;box-shadow:0 8px 24px var(--shadow-md);animation:fadeInUp 0.3s ease both;max-width:340px;}
-
-    /* ══════════════════════════════════════════
-       Animations
-       ══════════════════════════════════════════ */
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-    .animate-in{animation:fadeInUp 0.6s cubic-bezier(0.2,0,0,1) both;}
-    .delay-1{animation-delay:0.08s;}.delay-2{animation-delay:0.16s;}.delay-3{animation-delay:0.24s;}.delay-4{animation-delay:0.32s;}.delay-5{animation-delay:0.4s;}.delay-6{animation-delay:0.48s;}
-
-    ::-webkit-scrollbar{width:6px;}
-    ::-webkit-scrollbar-track{background:transparent;}
-    ::-webkit-scrollbar-thumb{background:var(--outline-variant);border-radius:var(--radius-full);}
-    ::-webkit-scrollbar-thumb:hover{background:var(--outline);}
-    ::selection{background:var(--primary-container);color:var(--on-primary-container);}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDU – Course Content</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ─── Top Nav ─── -->
+  <!-- ===== TOP NAV ===== -->
   <nav class="top-nav">
-    <div class="flex items-center gap-md">
-      <span class="brand">EDU</span>
-      <span class="caption text-muted hidden sm:inline">· TU BCA Portal</span>
-    </div>
-    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
-      <span class="material-symbols-outlined">menu</span>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="semesters.html">BCA Semesters</a>
-      <a href="videos.html">Videos</a>
-      <a href="curriculum.html">Syllabus</a>
-      <a href="notices.html">Notices</a>
-    </div>
-    <div class="flex items-center gap-sm">
-      <button id="theme-toggle" class="p-2 rounded-full" aria-label="Toggle theme">
-        <span class="material-symbols-outlined">dark_mode</span>
-      </button>
-      <button class="btn-secondary py-2 px-4 text-sm" id="signin-btn">Sign In</button>
+    <div class="nav-container">
+      <div class="brand" onclick="goHome()">
+        <img src="https://tubca.pages.dev/images/Logo.png" alt="EDU Logo" class="nav-logo" />
+        <span class="brand-name">EDU</span>
+      </div>
+      <div class="nav-actions">
+        <span class="syllabus-badge">TU Syllabus</span>
+        <button onclick="toggleTheme()" class="theme-btn">
+          <i id="theme-icon" class="bi bi-moon-fill"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- ─── Hero ─── -->
-  <section class="hero-section container">
-    <span class="badge badge-primary animate-in delay-1">
-      <span class="material-symbols-outlined">auto_stories</span>
-      MINDS OF INTELLECTS
-    </span>
-    <h1 class="heading-display mt-sm animate-in delay-2">Your Gateway to BCA Excellence</h1>
-    <p class="body-lg text-muted max-w-2xl mx-auto mt-sm animate-in delay-3">
-      Access complete study notes, past papers, syllabus details, and active discussions specifically tailored for Tribhuvan University BCA students.
-    </p>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="app-container">
 
-    <!-- Search -->
-    <div class="search-wrap animate-in delay-4" id="search-wrap">
-      <span class="material-symbols-outlined icon">search</span>
-      <input id="search-input" type="text" placeholder="Search for subjects, notes, or old questions..." autocomplete="off" />
-      <button id="search-btn">Search</button>
-      <div class="search-results" id="search-results"></div>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats-grid" id="stats-container"></div>
-  </section>
-
-  <!-- ─── Notices ─── -->
-  <section class="container py-xl animate-in delay-5">
-    <h2 class="heading-lg mb-md">📢 Recent Notices</h2>
-    <div id="notices-container" class="notice-list"></div>
-    <div class="mt-md text-center">
-      <a href="notices.html" class="btn-secondary">View All Notices →</a>
-    </div>
-  </section>
-
-  <!-- ─── Quick Links ─── -->
-  <section class="container py-xl border-t border-outline-variant animate-in delay-6">
-    <h2 class="heading-lg mb-md">Quick Access</h2>
-    <div class="featured-grid">
-      <a href="semesters.html" class="card text-center">
-        <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--primary);">menu_book</span>
-        <h3 class="heading-sm mt-sm">All Semesters</h3>
-        <p class="body-sm text-muted mt-sm">Browse notes & old questions by semester</p>
-      </a>
-      <a href="videos.html" class="card text-center">
-        <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--primary);">play_circle</span>
-        <h3 class="heading-sm mt-sm">Video Lectures</h3>
-        <p class="body-sm text-muted mt-sm">Watch curated tutorials</p>
-      </a>
-      <a href="curriculum.html" class="card text-center">
-        <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--primary);">description</span>
-        <h3 class="heading-sm mt-sm">Curriculum</h3>
-        <p class="body-sm text-muted mt-sm">Official TU BCA syllabus</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- ─── Footer ─── -->
-  <footer class="footer">
-    <div class="container text-center">
-      <span class="heading-sm text-primary-fixed">EDU</span>
-      <div class="footer-links mt-md">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">FAQ</a>
-        <a href="#">About TU</a>
-        <a href="#">Sitemap</a>
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="page-header">
+        <h1><i class="bi bi-book"></i> Course Content</h1>
+        <p>Full course structure · All semesters with units & PDF notes.</p>
       </div>
-      <p class="caption text-muted mt-md">
-        <span class="text-primary-fixed font-semibold">MINDS OF INTELLECTS</span>
-        <span class="mx-2">·</span>
-        TU BCA Student Portal
-        <span class="mx-2">·</span>
-        © 2026 All rights reserved.
-      </p>
-    </div>
-  </footer>
+      <div class="semester-grid" id="semester-grid"></div>
+    </section>
 
-  <!-- Toast container -->
-  <div class="toast-container" id="toast-container"></div>
+    <!-- SEMESTER VIEW -->
+    <section id="view-semester" class="view">
+      <div class="flex-bar">
+        <button onclick="goHome()" class="back-btn"><i class="bi bi-arrow-left"></i> All Semesters</button>
+        <h2 id="semester-title">Semester 1</h2>
+      </div>
+      <div class="card" id="subject-list"></div>
+    </section>
 
-  <script>
-    /* ══════════════════════════════════════════
-       Data
-       ══════════════════════════════════════════ */
+    <!-- SUBJECT VIEW -->
+    <section id="view-subject" class="view">
+      <div class="flex-bar">
+        <button onclick="goToSemester()" class="back-btn"><i class="bi bi-arrow-left"></i> Back</button>
+        <h2 id="subject-title">Subject</h2>
+        <span class="credits-badge" id="subject-credits"></span>
+      </div>
+      <div class="card" id="unit-list"></div>
+    </section>
 
-    const STATS = [
-      { icon: 'menu_book', number: 48, label: 'Subjects Covered' },
-      { icon: 'description', number: 520, label: 'Notes & PDFs' },
-      { icon: 'quiz', number: 240, label: 'Old Questions' },
-      { icon: 'play_circle', number: 180, label: 'Video Lectures' },
-    ];
+    <!-- UNIT VIEW -->
+    <section id="view-unit" class="view">
+      <div class="flex-bar">
+        <button onclick="goToSubject()" class="back-btn"><i class="bi bi-arrow-left"></i> Back</button>
+        <h2 id="unit-title">Unit</h2>
+      </div>
+      <div class="card">
+        <p class="resource-label"><i class="bi bi-files"></i> Available resources</p>
+        <div id="subitem-list" class="pdf-chip-container"></div>
 
-    const NOTICES = [
-      {
-        type: 'urgent', tag: 'exam', tagLabel: 'Exam',
-        title: 'BCA 4th Semester Final Exam Schedule Published',
-        desc: 'Tribhuvan University has published the final examination schedule for BCA 4th Semester. Exams begin from Bhadra 15, 2083.',
-        date: 'July 28, 2026', category: 'Exam'
-      },
-      {
-        type: 'info', tag: 'admission', tagLabel: 'Admission',
-        title: 'BCA 1st Semester New Admission Notice 2083',
-        desc: 'Applications are open for BCA 1st Semester admission at various TU-affiliated campuses for the academic year 2083/84.',
-        date: 'July 22, 2026', category: 'Admission'
-      },
-      {
-        type: 'success', tag: 'result', tagLabel: 'Result',
-        title: 'BCA 2nd Semester Re-exam Results Published',
-        desc: 'The Office of the Controller of Examinations has published the re-examination results for BCA 2nd Semester held in Jestha 2083.',
-        date: 'July 18, 2026', category: 'Result'
-      },
-      {
-        type: 'warning', tag: 'general', tagLabel: 'General',
-        title: 'Revision in BCA 3rd Semester Syllabus — Effective from 2083',
-        desc: 'TU Faculty of Management has approved minor revisions in the C Programming and Database Management System course outlines.',
-        date: 'July 12, 2026', category: 'General'
-      },
-    ];
-
-    const SEARCH_DATA = [
-      { icon: 'menu_book', title: 'Mathematics I', desc: 'Semester 1 — Algebra, Sets, Functions, Calculus', sem: 1 },
-      { icon: 'menu_book', title: 'Digital Logic', desc: 'Semester 1 — Number Systems, Logic Gates, Combinational Circuits', sem: 1 },
-      { icon: 'menu_book', title: 'Introduction to Programming (C)', desc: 'Semester 1 — Data Types, Control Structures, Arrays, Functions', sem: 1 },
-      { icon: 'menu_book', title: 'Mathematics II', desc: 'Semester 2 — Integration, Differential Equations, Matrices', sem: 2 },
-      { icon: 'menu_book', title: 'Object Oriented Programming (C++)', desc: 'Semester 2 — Classes, Inheritance, Polymorphism, Templates', sem: 2 },
-      { icon: 'menu_book', title: 'Data Structures & Algorithms', desc: 'Semester 2 — Arrays, Linked Lists, Stacks, Queues, Trees, Sorting', sem: 2 },
-      { icon: 'menu_book', title: 'Statistics I', desc: 'Semester 2 — Descriptive Statistics, Probability, Distributions', sem: 2 },
-      { icon: 'menu_book', title: 'Discrete Mathematics', desc: 'Semester 3 — Logic, Relations, Graph Theory, Combinatorics', sem: 3 },
-      { icon: 'menu_book', title: 'Database Management System', desc: 'Semester 3 — ER Model, SQL, Normalization, Transactions', sem: 3 },
-      { icon: 'menu_book', title: 'Computer Architecture', desc: 'Semester 3 — CPU Design, Memory Hierarchy, I/O Systems', sem: 3 },
-      { icon: 'menu_book', title: 'Operating Systems', desc: 'Semester 3 — Process Management, Memory, File Systems, Scheduling', sem: 3 },
-      { icon: 'menu_book', title: 'Web Technologies (PHP)', desc: 'Semester 4 — HTML, CSS, JavaScript, PHP, MySQL', sem: 4 },
-      { icon: 'menu_book', title: 'Computer Networks', desc: 'Semester 4 — OSI Model, TCP/IP, Routing, Security', sem: 4 },
-      { icon: 'menu_book', title: 'Numerical Methods', desc: 'Semester 4 — Roots, Interpolation, Integration, ODE Solutions', sem: 4 },
-      { icon: 'menu_book', title: 'Management Information System', desc: 'Semester 4 — Information Systems, Decision Support, ERP', sem: 4 },
-      { icon: 'menu_book', title: 'Software Engineering', desc: 'Semester 5 — Requirements, Design Patterns, Testing, Agile', sem: 5 },
-      { icon: 'menu_book', title: 'Web Technologies (ASP.NET)', desc: 'Semester 5 — Windows Forms, ADO.NET, Controls, MDI', sem: 5 },
-      { icon: 'menu_book', title: 'E-Commerce', desc: 'Semester 5 — Business Models, Payment Systems, Security', sem: 5 },
-      { icon: 'menu_book', title: 'Java Programming', desc: 'Semester 6 — OOP in Java, Collections, Exception Handling, IO', sem: 6 },
-      { icon: 'menu_book', title: 'Dot Net Technologies', desc: 'Semester 6 — ASP.NET, Web Services, MVC, Entity Framework', sem: 6 },
-      { icon: 'menu_book', title: 'Multimedia & Graphics', desc: 'Semester 6 — Image Processing, Animation, Video Editing', sem: 6 },
-      { icon: 'menu_book', title: 'Project Work', desc: 'Semester 6 — Final Year Capstone Project Documentation', sem: 6 },
-      { icon: 'menu_book', title: 'Entrepreneurship', desc: 'Semester 6 — Business Planning, Startup Ecosystem, Pitching', sem: 6 },
-      { icon: 'quiz', title: 'BCA 1st Sem Old Questions Collection', desc: 'Past papers from 2075–2082 for all subjects', sem: 1 },
-      { icon: 'quiz', title: 'BCA 2nd Sem Old Questions Collection', desc: 'Past papers from 2075–2082 for all subjects', sem: 2 },
-      { icon: 'quiz', title: 'BCA 3rd Sem Old Questions Collection', desc: 'Past papers from 2075–2082 for all subjects', sem: 3 },
-      { icon: 'quiz', title: 'BCA 4th Sem Old Questions Collection', desc: 'Past papers from 2075–2082 for all subjects', sem: 4 },
-      { icon: 'play_circle', title: 'C Programming Complete Course', desc: '48 video lectures covering the full TU syllabus', sem: 1 },
-      { icon: 'play_circle', title: 'Data Structures Visualized', desc: 'Animated explanations of trees, graphs, sorting algorithms', sem: 2 },
-      { icon: 'play_circle', title: 'DBMS & SQL Masterclass', desc: 'From ER diagrams to complex queries and normalization', sem: 3 },
-      { icon: 'play_circle', title: 'PHP & MySQL Web Dev Bootcamp', desc: 'Build a complete CRUD application from scratch', sem: 4 },
-      { icon: 'description', title: 'BCA Full Curriculum (All 8 Semesters)', desc: 'Official TU BCA course structure with credit hours', sem: 0 },
-    ];
-
-    /* ══════════════════════════════════════════
-       Render Stats
-       ══════════════════════════════════════════ */
-    const statsContainer = document.getElementById('stats-container');
-
-    STATS.forEach((stat, i) => {
-      const card = document.createElement('div');
-      card.className = `stat-card animate-in delay-${i + 3}`;
-      card.innerHTML = `
-        <div class="stat-icon">
-          <span class="material-symbols-outlined">${stat.icon}</span>
+        <!-- PDF Viewer -->
+        <div id="pdf-viewer-wrapper" style="display: none; margin-top: 1.5rem;">
+          <div class="flex-bar" style="justify-content: space-between; margin-bottom: 0.5rem;">
+            <span class="text-sm text-[var(--text-secondary)]"><i class="bi bi-filetype-pdf"></i> Preview</span>
+            <button onclick="closePDF()" class="close-pdf-btn"><i class="bi bi-x-lg"></i></button>
+          </div>
+          <iframe id="pdf-viewer" class="pdf-iframe" src=""></iframe>
         </div>
-        <div class="stat-number" data-target="${stat.number}">0</div>
-        <div class="stat-label">${stat.label}</div>
-      `;
-      statsContainer.appendChild(card);
-    });
+      </div>
+    </section>
 
-    function animateCounters() {
-      document.querySelectorAll('.stat-number[data-target]').forEach(el => {
-        const target = parseInt(el.dataset.target);
-        const duration = 1800;
-        const startTime = performance.now();
-        function update(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target) + '+';
-          if (progress < 1) requestAnimationFrame(update);
-        }
-        requestAnimationFrame(update);
-      });
-    }
+  </main>
 
-    const statsObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounters();
-          statsObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    statsObserver.observe(statsContainer);
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <i class="bi bi-house-door"></i> Home
+    </a>
+    <a href="index.html" class="nav-item">
+      <i class="bi bi-book"></i> Subjects
+    </a>
+    <a href="lectures.html" class="nav-item">
+      <i class="bi bi-play-circle"></i> Lectures
+    </a>
+    <a href="bookmarks.html" class="nav-item">
+      <i class="bi bi-bookmark"></i> Bookmarks
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i class="bi bi-person"></i> Profile
+    </a>
+  </nav>
 
-    /* ══════════════════════════════════════════
-       Render Notices
-       ══════════════════════════════════════════ */
-    const noticesContainer = document.getElementById('notices-container');
-
-    NOTICES.forEach((notice, i) => {
-      const item = document.createElement('div');
-      item.className = 'notice-item';
-      item.style.animation = `fadeInUp 0.5s ${0.5 + i * 0.08}s cubic-bezier(0.2,0,0,1) both`;
-      item.innerHTML = `
-        <div class="notice-dot ${notice.type}"></div>
-        <div class="notice-content">
-          <h4>${notice.title}</h4>
-          <p>${notice.desc}</p>
-          <div class="notice-meta">
-            <span class="notice-tag ${notice.tag}">${notice.tagLabel}</span>
-            <span>${notice.date}</span>
-          </div>
-        </div>
-      `;
-      item.addEventListener('click', () => showToast(`Opening: ${notice.title}`));
-      noticesContainer.appendChild(item);
-    });
-
-    /* ══════════════════════════════════════════
-       Search
-       ══════════════════════════════════════════ */
-    const searchInput = document.getElementById('search-input');
-    const searchBtn = document.getElementById('search-btn');
-    const searchResults = document.getElementById('search-results');
-    let searchTimeout;
-
-    function performSearch(query) {
-      query = query.trim().toLowerCase();
-      searchResults.innerHTML = '';
-      if (query.length < 2) { searchResults.innerHTML = ''; return; }
-
-      const matches = SEARCH_DATA.filter(item =>
-        item.title.toLowerCase().includes(query) ||
-        item.desc.toLowerCase().includes(query) ||
-        (item.sem > 0 && `semester ${item.sem}`.includes(query))
-      ).slice(0, 8);
-
-      if (matches.length === 0) {
-        searchResults.innerHTML = `
-          <div class="sr-empty">
-            <span class="material-symbols-outlined">search_off</span>
-            No results found for "<strong>${escapeHtml(query)}</strong>"
-          </div>
-        `;
-        return;
-      }
-
-      matches.forEach(item => {
-        const a = document.createElement('a');
-        a.className = 'search-result-item';
-        a.href = item.sem > 0 ? `semesters.html#sem${item.sem}` : 'curriculum.html';
-        a.innerHTML = `
-          <div class="sr-icon"><span class="material-symbols-outlined">${item.icon}</span></div>
-          <div class="sr-text">
-            <h4>${highlightMatch(item.title, query)}</h4>
-            <p>${item.desc}</p>
-          </div>
-        `;
-        a.addEventListener('click', (e) => showToast(`Navigating to: ${item.title}`));
-        searchResults.appendChild(a);
-      });
-    }
-
-    function highlightMatch(text, query) {
-      const idx = text.toLowerCase().indexOf(query);
-      if (idx === -1) return escapeHtml(text);
-      return `${escapeHtml(text.slice(0, idx))}<mark style="background:var(--primary-container);color:var(--on-primary-container);border-radius:2px;padding:0 2px;">${escapeHtml(text.slice(idx, idx + query.length))}</mark>${escapeHtml(text.slice(idx + query.length))}`;
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => performSearch(e.target.value), 200);
-    });
-
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { searchResults.innerHTML = ''; searchInput.blur(); }
-    });
-
-    searchBtn.addEventListener('click', () => performSearch(searchInput.value));
-
-    document.addEventListener('click', (e) => {
-      if (!document.getElementById('search-wrap').contains(e.target)) {
-        searchResults.innerHTML = '';
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-      }
-    });
-
-    /* ══════════════════════════════════════════
-       Theme Toggle
-       ══════════════════════════════════════════ */
-    const html = document.documentElement;
-    const themeBtn = document.getElementById('theme-toggle');
-    const themeIcon = themeBtn.querySelector('.material-symbols-outlined');
-
-    function setTheme(theme) {
-      html.setAttribute('data-theme', theme);
-      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
-      localStorage.setItem('moi-theme', theme);
-    }
-    const savedTheme = localStorage.getItem('moi-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(savedTheme);
-    themeBtn.addEventListener('click', () => {
-      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    /* ══════════════════════════════════════════
-       Mobile Menu
-       ══════════════════════════════════════════ */
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const navLinks = document.getElementById('nav-links');
-
-    mobileBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      mobileBtn.querySelector('.material-symbols-outlined').textContent =
-        navLinks.classList.contains('open') ? 'close' : 'menu';
-    });
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        mobileBtn.querySelector('.material-symbols-outlined').textContent = 'menu';
-      });
-    });
-
-    /* ══════════════════════════════════════════
-       Buttons
-       ══════════════════════════════════════════ */
-    document.getElementById('signin-btn').addEventListener('click', () => {
-      showToast('Sign-in feature coming soon. Stay tuned!');
-    });
-
-    /* ══════════════════════════════════════════
-       Toast System
-       ══════════════════════════════════════════ */
-    const toastContainer = document.getElementById('toast-container');
-
-    function showToast(message, duration = 3500) {
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.textContent = message;
-      toastContainer.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        toast.style.transition = 'all 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, duration);
-    }
-  </script>
+  <!-- ===== SCRIPTS ===== -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

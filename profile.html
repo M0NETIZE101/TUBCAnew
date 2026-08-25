@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDU – Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+    }
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .profile-email {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 2rem;
+    }
+    .stat-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem 0.5rem;
+    }
+    .stat-box .number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #6366f1;
+    }
+    .stat-box .label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sign-out-btn {
+      background: none;
+      border: 1px solid #ef4444;
+      color: #ef4444;
+      padding: 0.5rem 2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sign-out-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="brand" onclick="location.href='index.html'">
+        <img src="https://tubca.pages.dev/images/Logo.png" alt="EDU Logo" class="nav-logo" />
+        <span class="brand-name">EDU</span>
+      </div>
+      <div class="nav-actions">
+        <button onclick="toggleTheme()" class="theme-btn">
+          <i id="theme-icon" class="bi bi-moon-fill"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="app-container" style="padding-top: 2rem;">
+    <div class="card profile-card">
+      <div class="profile-avatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div class="profile-name">Guest User</div>
+      <div class="profile-email">guest@edu.com</div>
+
+      <div class="profile-stats">
+        <div class="stat-box">
+          <div class="number">0</div>
+          <div class="label">Bookmarks</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">0</div>
+          <div class="label">Subjects</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">0</div>
+          <div class="label">PDFs Viewed</div>
+        </div>
+      </div>
+
+      <button class="sign-out-btn" onclick="alert('👋 Sign out functionality coming soon.')">
+        <i class="bi bi-box-arrow-right"></i> Sign Out
+      </button>
+      <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">
+        ⚡ Authentication & progress tracking coming in the next update.
+      </p>
+      <a href="index.html" class="back-btn" style="margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="bi bi-arrow-left"></i> Back to Home
+      </a>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-door"></i> Home</a>
+    <a href="index.html" class="nav-item"><i class="bi bi-book"></i> Subjects</a>
+    <a href="lectures.html" class="nav-item"><i class="bi bi-play-circle"></i> Lectures</a>
+    <a href="bookmarks.html" class="nav-item"><i class="bi bi-bookmark"></i> Bookmarks</a>
+    <a href="profile.html" class="nav-item active"><i class="bi bi-person"></i> Profile</a>
+  </nav>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.className = html.classList.contains('dark') ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+      localStorage.setItem('bca-theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+    (function loadTheme() {
+      const saved = localStorage.getItem('bca-theme');
+      const icon = document.getElementById('theme-icon');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        icon.className = 'bi bi-sun-fill';
+      } else {
+        icon.className = 'bi bi-moon-fill';
+      }
+    })();
+  </script>
+</body>
+</html>
